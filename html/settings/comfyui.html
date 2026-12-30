@@ -1,47 +1,47 @@
 <div id="ch-tab-comfyui">
     <div class="ch-prompts-section st-chatu8-settings-section st-chatu8-collapsible-section is-collapsed" data-section-id="fixed_prompts_comfyui">
         <div class="st-chatu8-section-header">
-            <h3 class="st-chatu8-section-title">固定提示词</h3>
+            <h3 class="st-chatu8-section-title">Prompt cố định & LoRA</h3>
             <span class="st-chatu8-section-toggle">
                 <i class="fa-solid fa-chevron-down st-chatu8-section-toggle-icon"></i>
             </span>
         </div>
         <div class="st-chatu8-section-body">
             <div class="st-chatu8-field">
-                <label for="yusheid_comfyui">提示词预设</label>
+                <label for="yusheid_comfyui">Preset Prompt</label>
                 <div class="st-chatu8-profile-controls">
                     <select id="yusheid_comfyui" class="st-chatu8-select"></select>
                     <div class="st-chatu8-preset-box-wrapper">
-                        <button type="button" class="st-chatu8-icon-btn st-chatu8-preset-box-btn" title="预设操作收纳盒">
+                        <button type="button" class="st-chatu8-icon-btn st-chatu8-preset-box-btn" title="Hộp thao tác Preset">
                             <i class="fa-solid fa-table-cells"></i>
                         </button>
                         <div class="st-chatu8-preset-box-dropdown">
                             <div class="st-chatu8-preset-box-header">
-                                <span class="st-chatu8-preset-box-title"><i class="fa-solid fa-box-archive"></i> 提示词预设操作</span>
-                                <button type="button" class="st-chatu8-preset-box-close" title="关闭">&times;</button>
+                                <span class="st-chatu8-preset-box-title"><i class="fa-solid fa-box-archive"></i> Thao tác Preset Prompt</span>
+                                <button type="button" class="st-chatu8-preset-box-close" title="Đóng">&times;</button>
                             </div>
                             <div class="st-chatu8-preset-box-group">
-                                <span class="st-chatu8-preset-box-group-label">预设管理</span>
+                                <span class="st-chatu8-preset-box-group-label">Quản lý Preset</span>
                                 <div class="st-chatu8-preset-box-grid">
-                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_visual_select_comfyui" title="可视化选择"><i class="fa-solid fa-grip"></i><span>可视化</span></button>
-                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_new_comfyui" title="新建预设"><i class="fa-solid fa-plus"></i><span>新建</span></button>
-                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_update_style_comfyui" title="保存修改"><i class="fa-solid fa-save"></i><span>保存</span></button>
-                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_save_style_comfyui" title="另存为新预设"><i class="fa-solid fa-file-export"></i><span>另存为</span></button>
-                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_rename_comfyui" title="重命名预设"><i class="fa-solid fa-pen"></i><span>重命名</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_visual_select_comfyui" title="Chọn trực quan"><i class="fa-solid fa-grip"></i><span>Trực quan</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_new_comfyui" title="Tạo mới"><i class="fa-solid fa-plus"></i><span>Tạo mới</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_update_style_comfyui" title="Lưu thay đổi"><i class="fa-solid fa-save"></i><span>Lưu</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_save_style_comfyui" title="Lưu thành preset mới"><i class="fa-solid fa-file-export"></i><span>Lưu thành</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_rename_comfyui" title="Đổi tên"><i class="fa-solid fa-pen"></i><span>Đổi tên</span></button>
                                 </div>
                             </div>
                             <div class="st-chatu8-preset-box-group">
-                                <span class="st-chatu8-preset-box-group-label">导入与导出</span>
+                                <span class="st-chatu8-preset-box-group-label">Nhập & Xuất</span>
                                 <div class="st-chatu8-preset-box-grid">
-                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_export_current_comfyui" title="导出当前预设"><i class="fa-solid fa-upload"></i><span>导出当前</span></button>
-                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_export_all_comfyui" title="导出全部预设"><i class="fa-solid fa-file-export"></i><span>导出全部</span></button>
-                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_import_comfyui" title="导入预设文件"><i class="fa-solid fa-download"></i><span>导入</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_export_current_comfyui" title="Xuất preset hiện tại"><i class="fa-solid fa-upload"></i><span>Xuất mục này</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_export_all_comfyui" title="Xuất toàn bộ"><i class="fa-solid fa-file-export"></i><span>Xuất tất cả</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="st_chatu8_tishici_import_comfyui" title="Nhập từ file"><i class="fa-solid fa-download"></i><span>Nhập file</span></button>
                                 </div>
                             </div>
                             <div class="st-chatu8-preset-box-group">
-                                <span class="st-chatu8-preset-box-group-label">危险操作</span>
+                                <span class="st-chatu8-preset-box-group-label">Nguy hiểm</span>
                                 <div class="st-chatu8-preset-box-grid">
-                                    <button type="button" class="st-chatu8-preset-box-item danger" id="st_chatu8_tishici_delete_style_comfyui" title="删除预设"><i class="fa-solid fa-trash"></i><span>删除预设</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item danger" id="st_chatu8_tishici_delete_style_comfyui" title="Xóa preset"><i class="fa-solid fa-trash"></i><span>Xóa</span></button>
                                 </div>
                             </div>
                         </div>
@@ -49,117 +49,118 @@
                 </div>
             </div>
             <div class="st-chatu8-field st-chatu8-preset-params-row">
-                <label for="presetParamsAutoLoad_comfyui">预设参数</label>
+                <label for="presetParamsAutoLoad_comfyui">Tham số gắn kèm Preset</label>
                 <div class="st-chatu8-profile-controls st-chatu8-preset-params-controls">
-                    <span class="st-chatu8-preset-params-badge" data-preset-params-status="comfyui" title="当前预设尚未储存本渠道的设置参数">未存参数</span>
-                    <button type="button" class="st-chatu8-btn st-chatu8-preset-params-save-btn" data-mode="comfyui" data-preset-params-save="comfyui" title="将当前页面的全部安全设置参数（含尺寸与种子，不含地址/并发等敏感项）储存到当前提示词预设">
-                        <i class="fa-solid fa-floppy-disk"></i> 储存参数
+                    <span class="st-chatu8-preset-params-badge" data-preset-params-status="comfyui" title="Preset hiện tại chưa lưu tham số sinh ảnh">Chưa lưu</span>
+                    <button type="button" class="st-chatu8-btn st-chatu8-preset-params-save-btn" data-mode="comfyui" data-preset-params-save="comfyui" title="Lưu toàn bộ thông số sinh ảnh hiện tại vào preset này">
+                        <i class="fa-solid fa-floppy-disk"></i> Lưu tham số
                     </button>
-                    <button type="button" class="st-chatu8-btn st-chatu8-preset-params-load-btn" data-mode="comfyui" data-preset-params-load="comfyui" title="将当前提示词预设已储存的设置参数读取回填到本页面" disabled>
-                        <i class="fa-solid fa-rotate-left"></i> 读取参数
+                    <button type="button" class="st-chatu8-btn st-chatu8-preset-params-load-btn" data-mode="comfyui" data-preset-params-load="comfyui" title="Áp dụng tham số đã lưu trong preset vào trang này" disabled>
+                        <i class="fa-solid fa-rotate-left"></i> Nạp tham số
                     </button>
-                    <button type="button" class="st-chatu8-icon-btn st-chatu8-preset-params-clear-btn danger" data-mode="comfyui" data-preset-params-clear="comfyui" title="清除当前预设储存的本渠道参数（不影响提示词本身）" disabled>
+                    <button type="button" class="st-chatu8-icon-btn st-chatu8-preset-params-clear-btn danger" data-mode="comfyui" data-preset-params-clear="comfyui" title="Xóa tham số đã lưu của preset này" disabled>
                         <i class="fa-solid fa-trash"></i>
                     </button>
-                    <div class="st-chatu8-preset-params-auto-wrap" title="开启后，在主设置页手动切换提示词预设时若目标预设存有参数则自动读取（覆盖当前改动；切到未存参数的预设时保留当前设置；随机预设生图需在触发器内勾选「临时应用预设参数」）">
+                    <div class="st-chatu8-preset-params-auto-wrap" title="Tự động nạp tham số khi chuyển preset có lưu tham số">
                         <div class="st-chatu8-toggle">
                             <input id="presetParamsAutoLoad_comfyui" type="checkbox" class="st-chatu8-preset-params-auto-toggle" />
                             <span class="st-chatu8-slider"></span>
                         </div>
-                        <span class="st-chatu8-preset-params-auto-text">自动读取</span>
+                        <span class="st-chatu8-preset-params-auto-text">Tự nạp</span>
                     </div>
                 </div>
             </div>
             <div class="st-chatu8-field st-chatu8-trigger-entry-row">
-                <label for="promptTriggersEnabled_comfyui">提示词触发器</label>
+                <label for="promptTriggersEnabled_comfyui">Bộ kích hoạt Prompt (Trigger)</label>
                 <div class="st-chatu8-profile-controls st-chatu8-trigger-entry-controls">
-                    <div class="st-chatu8-toggle" title="启用或关闭提示词触发器">
+                    <div class="st-chatu8-toggle" title="Bật hoặc tắt bộ kích hoạt Prompt">
                         <input id="promptTriggersEnabled_comfyui" type="checkbox" class="st-chatu8-trigger-enabled-toggle" />
                         <span class="st-chatu8-slider"></span>
                     </div>
-                    <span class="st-chatu8-trigger-status-badge" data-trigger-status>默认 (0/0条)</span>
-                    <button type="button" class="st-chatu8-btn st-chatu8-open-trigger-editor-btn" title="打开提示词触发器编写界面">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i> 编写触发器
+                    <span class="st-chatu8-trigger-status-badge" data-trigger-status>Mặc định (0/0)</span>
+                    <button type="button" class="st-chatu8-btn st-chatu8-open-trigger-editor-btn" title="Mở trình soạn bộ kích hoạt Prompt">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Soạn Trigger
                     </button>
                 </div>
             </div>
             <div class="st-chatu8-field-col">
-                <label for="fixedPrompt_comfyui">固定正面提示词 <span class="st-chatu8-unsaved-warning" title="设置尚未保存" style="display: none;"><i class="fa-solid fa-triangle-exclamation"></i></span></label>
-                <button class="st-chatu8-icon-btn" id="translate_fixedPrompt_comfyui" title="翻译" style="align-self: flex-end; margin: 4px 0;"><i class="fa-solid fa-language"></i></button>
+                <label for="fixedPrompt_comfyui">Prompt dương cố định (Đầu) <span class="st-chatu8-unsaved-warning" title="Chưa lưu thay đổi" style="display: none;"><i class="fa-solid fa-triangle-exclamation"></i></span></label>
+                <button class="st-chatu8-icon-btn" id="translate_fixedPrompt_comfyui" title="Dịch" style="align-self: flex-end; margin: 4px 0;"><i class="fa-solid fa-language"></i></button>
                 <textarea id="fixedPrompt_comfyui" class="st-chatu8-textarea" rows="4"></textarea>
                 <div id="fixedPrompt_comfyui-results" class="ch-autocomplete-results"></div>
             </div>
             <div class="st-chatu8-field-col">
-                <label for="fixedPrompt_end_comfyui">后置固定正面提示词 <span class="st-chatu8-unsaved-warning" title="设置尚未保存" style="display: none;"><i class="fa-solid fa-triangle-exclamation"></i></span></label>
-                <button class="st-chatu8-icon-btn" id="translate_fixedPrompt_end_comfyui" title="翻译" style="align-self: flex-end; margin: 4px 0;"><i class="fa-solid fa-language"></i></button>
+                <label for="fixedPrompt_end_comfyui">Prompt dương cố định (Cuối) <span class="st-chatu8-unsaved-warning" title="Chưa lưu thay đổi" style="display: none;"><i class="fa-solid fa-triangle-exclamation"></i></span></label>
+                <button class="st-chatu8-icon-btn" id="translate_fixedPrompt_end_comfyui" title="Dịch" style="align-self: flex-end; margin: 4px 0;"><i class="fa-solid fa-language"></i></button>
                 <textarea id="fixedPrompt_end_comfyui" class="st-chatu8-textarea" rows="4"></textarea>
                 <div id="fixedPrompt_end_comfyui-results" class="ch-autocomplete-results"></div>
             </div>
             <div class="st-chatu8-field-col">
-                <label for="negativePrompt_comfyui">固定负面提示词 <span class="st-chatu8-unsaved-warning" title="设置尚未保存" style="display: none;"><i class="fa-solid fa-triangle-exclamation"></i></span></label>
+                <label for="negativePrompt_comfyui">Prompt âm cố định (Negative) <span class="st-chatu8-unsaved-warning" title="Chưa lưu thay đổi" style="display: none;"><i class="fa-solid fa-triangle-exclamation"></i></span></label>
                 <textarea id="negativePrompt_comfyui" class="st-chatu8-textarea" rows="4"></textarea>
                 <div id="negativePrompt_comfyui-results" class="ch-autocomplete-results"></div>
             </div>
-            
-            <h3>LORA</h3>
+
+            <h3>LoRA</h3>
             <div class="st-chatu8-field">
-                <label for="ComfyuiLORA">添加 LORA</label>
+                <label for="ComfyuiLORA">Thêm LoRA</label>
                 <div class="st-chatu8-profile-controls">
                     <select id="ComfyuiLORA" class="st-chatu8-select"></select>
-                    <button class="st-chatu8-icon-btn" id="ComfyuiaddLORA" title="添加"><i class="fa-solid fa-plus"></i></button>
+                    <button class="st-chatu8-icon-btn" id="ComfyuiaddLORA" title="Thêm"><i class="fa-solid fa-plus"></i></button>
                 </div>
             </div>
             <div class="st-chatu8-field">
-                <label for="weilin_lora_fix">新版weilin节点的lora报错修复(自动添加触发词强度1)</label>
+                <label for="weilin_lora_fix">Sửa lỗi LoRA node Weilin mới (tự thêm trọng số 1)</label>
                 <select id="weilin_lora_fix" class="st-chatu8-select">
-                    <option value="true">启用</option>
-                    <option value="false">禁用</option>
+                    <option value="true">Bật</option>
+                    <option value="false">Tắt</option>
                 </select>
             </div>
         </div>
     </div>
+
     <div class="st-chatu8-settings-section st-chatu8-collapsible-section is-collapsed" data-section-id="prompt_replace_comfyui">
         <div class="st-chatu8-section-header">
-            <h3 class="st-chatu8-section-title">提示词替换</h3>
+            <h3 class="st-chatu8-section-title">Quy tắc thay thế Prompt</h3>
             <span class="st-chatu8-section-toggle">
                 <i class="fa-solid fa-chevron-down st-chatu8-section-toggle-icon"></i>
             </span>
         </div>
         <div class="st-chatu8-section-body">
             <div class="st-chatu8-field">
-                <label for="prompt_replace_id_comfyui">提示词替换</label>
+                <label for="prompt_replace_id_comfyui">Preset thay thế</label>
                 <div class="st-chatu8-profile-controls">
                     <select id="prompt_replace_id_comfyui" class="st-chatu8-select"></select>
                     <div class="st-chatu8-preset-box-wrapper">
-                        <button type="button" class="st-chatu8-icon-btn st-chatu8-preset-box-btn" title="预设操作收纳盒">
+                        <button type="button" class="st-chatu8-icon-btn st-chatu8-preset-box-btn" title="Hộp thao tác Preset">
                             <i class="fa-solid fa-table-cells"></i>
                         </button>
                         <div class="st-chatu8-preset-box-dropdown">
                             <div class="st-chatu8-preset-box-header">
-                                <span class="st-chatu8-preset-box-title"><i class="fa-solid fa-box-archive"></i> 替换预设操作</span>
-                                <button type="button" class="st-chatu8-preset-box-close" title="关闭">&times;</button>
+                                <span class="st-chatu8-preset-box-title"><i class="fa-solid fa-box-archive"></i> Thao tác Preset thay thế</span>
+                                <button type="button" class="st-chatu8-preset-box-close" title="Đóng">&times;</button>
                             </div>
                             <div class="st-chatu8-preset-box-group">
-                                <span class="st-chatu8-preset-box-group-label">预设管理</span>
+                                <span class="st-chatu8-preset-box-group-label">Quản lý Preset</span>
                                 <div class="st-chatu8-preset-box-grid">
-                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_new_comfyui" title="新建预设"><i class="fa-solid fa-plus"></i><span>新建</span></button>
-                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_update_style_comfyui" title="保存修改"><i class="fa-solid fa-save"></i><span>保存</span></button>
-                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_save_style_comfyui" title="另存为新预设"><i class="fa-solid fa-file-export"></i><span>另存为</span></button>
-                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_rename_comfyui" title="重命名预设"><i class="fa-solid fa-pen"></i><span>重命名</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_new_comfyui" title="Tạo mới"><i class="fa-solid fa-plus"></i><span>Tạo mới</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_update_style_comfyui" title="Lưu thay đổi"><i class="fa-solid fa-save"></i><span>Lưu</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_save_style_comfyui" title="Lưu thành preset mới"><i class="fa-solid fa-file-export"></i><span>Lưu thành</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_rename_comfyui" title="Đổi tên"><i class="fa-solid fa-pen"></i><span>Đổi tên</span></button>
                                 </div>
                             </div>
                             <div class="st-chatu8-preset-box-group">
-                                <span class="st-chatu8-preset-box-group-label">导入与导出</span>
+                                <span class="st-chatu8-preset-box-group-label">Nhập & Xuất</span>
                                 <div class="st-chatu8-preset-box-grid">
-                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_export_current_comfyui" title="导出当前预设"><i class="fa-solid fa-upload"></i><span>导出当前</span></button>
-                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_export_all_comfyui" title="导出全部预设"><i class="fa-solid fa-file-export"></i><span>导出全部</span></button>
-                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_import_comfyui" title="导入预设文件"><i class="fa-solid fa-download"></i><span>导入</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_export_current_comfyui" title="Xuất preset hiện tại"><i class="fa-solid fa-upload"></i><span>Xuất mục này</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_export_all_comfyui" title="Xuất tất cả"><i class="fa-solid fa-file-export"></i><span>Xuất tất cả</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item" id="prompt_replace_import_comfyui" title="Nhập file"><i class="fa-solid fa-download"></i><span>Nhập file</span></button>
                                 </div>
                             </div>
                             <div class="st-chatu8-preset-box-group">
-                                <span class="st-chatu8-preset-box-group-label">危险操作</span>
+                                <span class="st-chatu8-preset-box-group-label">Nguy hiểm</span>
                                 <div class="st-chatu8-preset-box-grid">
-                                    <button type="button" class="st-chatu8-preset-box-item danger" id="prompt_replace_delete_style_comfyui" title="删除预设"><i class="fa-solid fa-trash"></i><span>删除预设</span></button>
+                                    <button type="button" class="st-chatu8-preset-box-item danger" id="prompt_replace_delete_style_comfyui" title="Xóa preset"><i class="fa-solid fa-trash"></i><span>Xóa</span></button>
                                 </div>
                             </div>
                         </div>
@@ -167,63 +168,65 @@
                 </div>
             </div>
             <div class="st-chatu8-field-col">
-                <label for="prompt_replace_text_comfyui">替换规则 <span class="st-chatu8-unsaved-warning" title="设置尚未保存" style="display: none;"><i class="fa-solid fa-triangle-exclamation"></i></span></label>
+                <label for="prompt_replace_text_comfyui">Danh sách quy tắc <span class="st-chatu8-unsaved-warning" title="Chưa lưu thay đổi" style="display: none;"><i class="fa-solid fa-triangle-exclamation"></i></span></label>
                 <textarea id="prompt_replace_text_comfyui" class="st-chatu8-textarea" rows="4"></textarea>
             </div>
         </div>
     </div>
-    <div class="st-chatu8-settings-section"> 
+
+    <div class="st-chatu8-settings-section">
         <div class="st-chatu8-field">
-            <label for="AQT_comfyui">正面质量预设</label>
+            <label for="AQT_comfyui">Preset chất lượng dương (Quality Tags)</label>
             <select id="AQT_comfyui" class="st-chatu8-select">
-                <option value="best quality, amazing quality, very aesthetic, absurdres">启用</option>
-                <option value="">禁用</option>
+                <option value="best quality, amazing quality, very aesthetic, absurdres">Bật</option>
+                <option value="">Tắt</option>
             </select>
         </div>
         <div class="st-chatu8-field">
-            <label for="UCP_comfyui">负面质量预设</label>
+            <label for="UCP_comfyui">Preset chất lượng âm (Negative Quality)</label>
             <select id="UCP_comfyui" class="st-chatu8-select">
-<option value="">无</option>
-<option value="bad proportions, out of focus, username, text, bad anatomy, lowres, worstquality, watermark, cropped, bad body, deformed, mutated, disfigured, poorly drawn face, malformed hands, extra arms, extra limb, missing limb, too many fingers, extra legs, bad feet, missing fingers, fused fingers, acnes, floating limbs, disconnected limbs, long neck, long body, mutation, ugly, blurry, low quality, sketches, normal quality, monochrome, grayscale, signature, logo, jpeg artifacts, unfinished, displeasing, chromatic aberration, extra digits, artistic error, scan, abstract, photo, realism, screencap">作者预设</option>
-<option value="negativeXL_D, negativeXL, source_furry, extra limbs, deformations, long fingers, fused fingers, inaccurate_anatomy, bad proportions, poorly drawn hands, bad hands, extra_fingers, extra_hand, extra_arm, distorted fingers, ugly hands, creepy hands, six fingers, malformed fingers, long_fingers, interlocked fingers:1.2, ugly, deformed, uneven, asymmetrical, unnatural, missing fingers, extra digit, fewer digits, opaque eyes, small eyes, ugly eyes, blurred eyes, bad face, (bad anatomy, ugly face:1.2), (worst quality, low quality, not detailed, low resolution:1.2), motion_blur, blur, blur_censor, blurry, simple_background, text, error, cropped, normal quality, jpeg artifacts, watermark, logo, signature, username, artist name">作者预设 2</option>
+                <option value="">Không dùng</option>
+                <option value="bad proportions, out of focus, username, text, bad anatomy, lowres, worstquality, watermark, cropped, bad body, deformed, mutated, disfigured, poorly drawn face, malformed hands, extra arms, extra limb, missing limb, too many fingers, extra legs, bad feet, missing fingers, fused fingers, acnes, floating limbs, disconnected limbs, long neck, long body, mutation, ugly, blurry, low quality, sketches, normal quality, monochrome, grayscale, signature, logo, jpeg artifacts, unfinished, displeasing, chromatic aberration, extra digits, artistic error, scan, abstract, photo, realism, screencap">Preset tác giả 1 (Anime)</option>
+                <option value="negativeXL_D, negativeXL, source_furry, extra limbs, deformations, long fingers, fused fingers, inaccurate_anatomy, bad proportions, poorly drawn hands, bad hands, extra_fingers, extra_hand, extra_arm, distorted fingers, ugly hands, creepy hands, six fingers, malformed fingers, long_fingers, interlocked fingers:1.2, ugly, deformed, uneven, asymmetrical, unnatural, missing fingers, extra digit, fewer digits, opaque eyes, small eyes, ugly eyes, blurred eyes, bad face, (bad anatomy, ugly face:1.2), (worst quality, low quality, not detailed, low resolution:1.2), motion_blur, blur, blur_censor, blurry, simple_background, text, error, cropped, normal quality, jpeg artifacts, watermark, logo, signature, username, artist name">Preset tác giả 2 (SDXL/Illustrious)</option>
             </select>
         </div>
     </div>
+
     <div class="st-chatu8-settings-section">
-        <h3>配置档案</h3>
+        <h3>Hồ sơ cấu hình (Profile)</h3>
         <div class="st-chatu8-field">
-            <label for="comfyui_profile_id">当前配置</label>
+            <label for="comfyui_profile_id">Hồ sơ hiện tại</label>
             <div class="st-chatu8-profile-controls">
                 <select id="comfyui_profile_id" class="st-chatu8-select"></select>
                 <div class="st-chatu8-preset-box-wrapper">
-                    <button type="button" class="st-chatu8-icon-btn st-chatu8-preset-box-btn" title="配置档案操作收纳盒">
+                    <button type="button" class="st-chatu8-icon-btn st-chatu8-preset-box-btn" title="Hộp thao tác hồ sơ">
                         <i class="fa-solid fa-table-cells"></i>
                     </button>
                     <div class="st-chatu8-preset-box-dropdown">
                         <div class="st-chatu8-preset-box-header">
-                            <span class="st-chatu8-preset-box-title"><i class="fa-solid fa-box-archive"></i> 配置档案操作</span>
-                            <button type="button" class="st-chatu8-preset-box-close" title="关闭">&times;</button>
+                            <span class="st-chatu8-preset-box-title"><i class="fa-solid fa-box-archive"></i> Thao tác hồ sơ</span>
+                            <button type="button" class="st-chatu8-preset-box-close" title="Đóng">&times;</button>
                         </div>
                         <div class="st-chatu8-preset-box-group">
-                            <span class="st-chatu8-preset-box-group-label">档案管理</span>
+                            <span class="st-chatu8-preset-box-group-label">Quản lý</span>
                             <div class="st-chatu8-preset-box-grid">
-                                <button type="button" class="st-chatu8-preset-box-item" id="comfyui_profile_load" title="读取"><i class="fa-solid fa-folder-open"></i><span>读取</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="comfyui_profile_new" title="新建"><i class="fa-solid fa-plus"></i><span>新建</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="comfyui_profile_save" title="保存当前"><i class="fa-solid fa-save"></i><span>保存当前</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="comfyui_profile_load" title="Nạp hồ sơ"><i class="fa-solid fa-folder-open"></i><span>Nạp</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="comfyui_profile_new" title="Tạo mới"><i class="fa-solid fa-plus"></i><span>Tạo mới</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="comfyui_profile_save" title="Lưu hồ sơ hiện tại"><i class="fa-solid fa-save"></i><span>Lưu</span></button>
                             </div>
                         </div>
                         <div class="st-chatu8-preset-box-group">
-                            <span class="st-chatu8-preset-box-group-label">导入与导出</span>
+                            <span class="st-chatu8-preset-box-group-label">Nhập & Xuất</span>
                             <div class="st-chatu8-preset-box-grid">
-                                <button type="button" class="st-chatu8-preset-box-item" id="comfyui_profile_export_current" title="导出当前配置档案"><i class="fa-solid fa-upload"></i><span>导出当前</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="comfyui_profile_export_all" title="导出全部配置档案"><i class="fa-solid fa-file-export"></i><span>导出全部</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="comfyui_profile_import" title="导入配置档案"><i class="fa-solid fa-download"></i><span>导入</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="comfyui_profile_export_current" title="Xuất hồ sơ hiện tại"><i class="fa-solid fa-upload"></i><span>Xuất mục này</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="comfyui_profile_export_all" title="Xuất tất cả hồ sơ"><i class="fa-solid fa-file-export"></i><span>Xuất tất cả</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="comfyui_profile_import" title="Nhập hồ sơ"><i class="fa-solid fa-download"></i><span>Nhập file</span></button>
                             </div>
                         </div>
                         <div class="st-chatu8-preset-box-group">
-                            <span class="st-chatu8-preset-box-group-label">危险操作</span>
+                            <span class="st-chatu8-preset-box-group-label">Nguy hiểm</span>
                             <div class="st-chatu8-preset-box-grid">
-                                <button type="button" class="st-chatu8-preset-box-item danger" id="comfyui_profile_delete" title="删除"><i class="fa-solid fa-trash"></i><span>删除</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item danger" id="comfyui_profile_delete" title="Xóa hồ sơ"><i class="fa-solid fa-trash"></i><span>Xóa</span></button>
                             </div>
                         </div>
                     </div>
@@ -231,42 +234,43 @@
             </div>
         </div>
     </div>
+
     <div class="st-chatu8-settings-section">
-        <h3>工作流</h3>
+        <h3>Workflow ComfyUI (API JSON)</h3>
         <div class="st-chatu8-field">
-            <label for="workerid">工作流预设</label>
+            <label for="workerid">Preset Workflow</label>
             <div class="st-chatu8-profile-controls">
                 <select id="workerid" class="st-chatu8-select"></select>
                 <div class="st-chatu8-preset-box-wrapper">
-                    <button type="button" class="st-chatu8-icon-btn st-chatu8-preset-box-btn" title="预设操作收纳盒">
+                    <button type="button" class="st-chatu8-icon-btn st-chatu8-preset-box-btn" title="Hộp thao tác Workflow">
                         <i class="fa-solid fa-table-cells"></i>
                     </button>
                     <div class="st-chatu8-preset-box-dropdown">
                         <div class="st-chatu8-preset-box-header">
-                            <span class="st-chatu8-preset-box-title"><i class="fa-solid fa-box-archive"></i> 工作流操作</span>
-                            <button type="button" class="st-chatu8-preset-box-close" title="关闭">&times;</button>
+                            <span class="st-chatu8-preset-box-title"><i class="fa-solid fa-box-archive"></i> Thao tác Workflow</span>
+                            <button type="button" class="st-chatu8-preset-box-close" title="Đóng">&times;</button>
                         </div>
                         <div class="st-chatu8-preset-box-group">
-                            <span class="st-chatu8-preset-box-group-label">预设管理</span>
+                            <span class="st-chatu8-preset-box-group-label">Quản lý</span>
                             <div class="st-chatu8-preset-box-grid">
-                                <button type="button" class="st-chatu8-preset-box-item" id="worker_new" title="新建预设"><i class="fa-solid fa-plus"></i><span>新建</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="worker_update_style" title="保存修改"><i class="fa-solid fa-save"></i><span>保存</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="worker_save_style" title="另存为新预设"><i class="fa-solid fa-file-export"></i><span>另存为</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="worker_rename" title="重命名预设"><i class="fa-solid fa-pen"></i><span>重命名</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="worker_new" title="Tạo mới"><i class="fa-solid fa-plus"></i><span>Tạo mới</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="worker_update_style" title="Lưu thay đổi"><i class="fa-solid fa-save"></i><span>Lưu</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="worker_save_style" title="Lưu thành workflow mới"><i class="fa-solid fa-file-export"></i><span>Lưu thành</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="worker_rename" title="Đổi tên"><i class="fa-solid fa-pen"></i><span>Đổi tên</span></button>
                             </div>
                         </div>
                         <div class="st-chatu8-preset-box-group">
-                            <span class="st-chatu8-preset-box-group-label">导入与导出</span>
+                            <span class="st-chatu8-preset-box-group-label">Nhập & Xuất</span>
                             <div class="st-chatu8-preset-box-grid">
-                                <button type="button" class="st-chatu8-preset-box-item" id="worker_export_current" title="导出当前预设"><i class="fa-solid fa-upload"></i><span>导出当前</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="worker_export_all" title="导出全部预设"><i class="fa-solid fa-file-export"></i><span>导出全部</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="worker_import" title="导入预设文件"><i class="fa-solid fa-download"></i><span>导入</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="worker_export_current" title="Xuất workflow hiện tại"><i class="fa-solid fa-upload"></i><span>Xuất mục này</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="worker_export_all" title="Xuất tất cả"><i class="fa-solid fa-file-export"></i><span>Xuất tất cả</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="worker_import" title="Nhập file"><i class="fa-solid fa-download"></i><span>Nhập file</span></button>
                             </div>
                         </div>
                         <div class="st-chatu8-preset-box-group">
-                            <span class="st-chatu8-preset-box-group-label">危险操作</span>
+                            <span class="st-chatu8-preset-box-group-label">Nguy hiểm</span>
                             <div class="st-chatu8-preset-box-grid">
-                                <button type="button" class="st-chatu8-preset-box-item danger" id="worker_delete_style" title="删除预设"><i class="fa-solid fa-trash"></i><span>删除预设</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item danger" id="worker_delete_style" title="Xóa workflow"><i class="fa-solid fa-trash"></i><span>Xóa</span></button>
                             </div>
                         </div>
                     </div>
@@ -274,50 +278,51 @@
             </div>
         </div>
         <div class="st-chatu8-field-col">
-            <label for="worker">工作流 (JSON)</label>
+            <label for="worker">Nội dung Workflow (JSON)</label>
             <textarea id="worker" class="st-chatu8-textarea" rows="5"></textarea>
             <div style="display: flex; gap: 10px; align-self: flex-end; margin-top: 10px;">
-                <button id="eidtwork" class="st-chatu8-btn">简易修改</button>
-                <button id="visualize_workflow" class="st-chatu8-btn"><i class="fa-solid fa-diagram-project"></i> 可视化</button>
+                <button id="eidtwork" class="st-chatu8-btn">Sửa nhanh</button>
+                <button id="visualize_workflow" class="st-chatu8-btn"><i class="fa-solid fa-diagram-project"></i> Chỉnh sửa trực quan</button>
             </div>
         </div>
     </div>
+
     <div class="st-chatu8-settings-section">
-        <h3>修图预设</h3>
+        <h3>Workflow Inpaint (Sửa ảnh)</h3>
         <div class="st-chatu8-field">
-            <label for="editWorkerid">修图工作流预设</label>
+            <label for="editWorkerid">Preset Inpaint</label>
             <div class="st-chatu8-profile-controls">
                 <select id="editWorkerid" class="st-chatu8-select"></select>
                 <div class="st-chatu8-preset-box-wrapper">
-                    <button type="button" class="st-chatu8-icon-btn st-chatu8-preset-box-btn" title="预设操作收纳盒">
+                    <button type="button" class="st-chatu8-icon-btn st-chatu8-preset-box-btn" title="Hộp thao tác Preset Inpaint">
                         <i class="fa-solid fa-table-cells"></i>
                     </button>
                     <div class="st-chatu8-preset-box-dropdown">
                         <div class="st-chatu8-preset-box-header">
-                            <span class="st-chatu8-preset-box-title"><i class="fa-solid fa-box-archive"></i> 修图预设操作</span>
-                            <button type="button" class="st-chatu8-preset-box-close" title="关闭">&times;</button>
+                            <span class="st-chatu8-preset-box-title"><i class="fa-solid fa-box-archive"></i> Thao tác Inpaint</span>
+                            <button type="button" class="st-chatu8-preset-box-close" title="Đóng">&times;</button>
                         </div>
                         <div class="st-chatu8-preset-box-group">
-                            <span class="st-chatu8-preset-box-group-label">预设管理</span>
+                            <span class="st-chatu8-preset-box-group-label">Quản lý</span>
                             <div class="st-chatu8-preset-box-grid">
-                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_new" title="新建预设"><i class="fa-solid fa-plus"></i><span>新建</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_update_style" title="保存修改"><i class="fa-solid fa-save"></i><span>保存</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_save_style" title="另存为新预设"><i class="fa-solid fa-file-export"></i><span>另存为</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_rename" title="重命名预设"><i class="fa-solid fa-pen"></i><span>重命名</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_new" title="Tạo mới"><i class="fa-solid fa-plus"></i><span>Tạo mới</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_update_style" title="Lưu thay đổi"><i class="fa-solid fa-save"></i><span>Lưu</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_save_style" title="Lưu thành preset mới"><i class="fa-solid fa-file-export"></i><span>Lưu thành</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_rename" title="Đổi tên"><i class="fa-solid fa-pen"></i><span>Đổi tên</span></button>
                             </div>
                         </div>
                         <div class="st-chatu8-preset-box-group">
-                            <span class="st-chatu8-preset-box-group-label">导入与导出</span>
+                            <span class="st-chatu8-preset-box-group-label">Nhập & Xuất</span>
                             <div class="st-chatu8-preset-box-grid">
-                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_export_current" title="导出当前预设"><i class="fa-solid fa-upload"></i><span>导出当前</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_export_all" title="导出全部预设"><i class="fa-solid fa-file-export"></i><span>导出全部</span></button>
-                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_import" title="导入预设文件"><i class="fa-solid fa-download"></i><span>导入</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_export_current" title="Xuất mục này"><i class="fa-solid fa-upload"></i><span>Xuất mục này</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_export_all" title="Xuất tất cả"><i class="fa-solid fa-file-export"></i><span>Xuất tất cả</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item" id="edit_worker_import" title="Nhập file"><i class="fa-solid fa-download"></i><span>Nhập file</span></button>
                             </div>
                         </div>
                         <div class="st-chatu8-preset-box-group">
-                            <span class="st-chatu8-preset-box-group-label">危险操作</span>
+                            <span class="st-chatu8-preset-box-group-label">Nguy hiểm</span>
                             <div class="st-chatu8-preset-box-grid">
-                                <button type="button" class="st-chatu8-preset-box-item danger" id="edit_worker_delete_style" title="删除预设"><i class="fa-solid fa-trash"></i><span>删除预设</span></button>
+                                <button type="button" class="st-chatu8-preset-box-item danger" id="edit_worker_delete_style" title="Xóa preset"><i class="fa-solid fa-trash"></i><span>Xóa</span></button>
                             </div>
                         </div>
                     </div>
@@ -325,37 +330,39 @@
             </div>
         </div>
         <div class="st-chatu8-field-col">
-            <label for="editWorker">修图工作流 (JSON)</label>
+            <label for="editWorker">Nội dung Workflow Inpaint (JSON)</label>
             <textarea id="editWorker" class="st-chatu8-textarea" rows="5"></textarea>
         </div>
     </div>
+
     <div class="st-chatu8-settings-section">
-        <h3>ComfyUI 设置</h3>
+        <h3>Kết nối ComfyUI</h3>
         <div class="st-chatu8-field">
-            <label for="comfyuiUrl">API 地址</label>
+            <label for="comfyuiUrl">Địa chỉ API</label>
             <div class="st-chatu8-input-group">
-                <i class="fa-solid fa-exclamation-triangle st-chatu8-url-warning-icon" title="无效的URL格式"></i>
+                <i class="fa-solid fa-exclamation-triangle st-chatu8-url-warning-icon" title="Định dạng URL không hợp lệ"></i>
                 <input type="text" id="comfyuiUrl" class="st-chatu8-text-input" placeholder="http://127.0.0.1:8188">
-                <button id="testComfyui" class="st-chatu8-btn">连接刷新数据</button>
+                <button id="testComfyui" class="st-chatu8-btn">Kết nối & làm mới dữ liệu</button>
             </div>
         </div>
         <div class="st-chatu8-field">
-            <label for="comfyui_max_concurrency">并发请求上限 (最大10并发)</label>
+            <label for="comfyui_max_concurrency">Số luồng song song tối đa (tối đa 10)</label>
             <input type="number" id="comfyui_max_concurrency" class="st-chatu8-text-input" min="1" max="10" step="1" placeholder="10">
         </div>
         <div class="st-chatu8-field">
-            <label for="comfyui_timeout">请求超时时间 (秒，1800秒为30分钟)</label>
+            <label for="comfyui_timeout">Thời gian chờ tối đa (giây, 1800s = 30 phút)</label>
             <input type="number" id="comfyui_timeout" class="st-chatu8-text-input" min="30" step="10" placeholder="1800">
         </div>
     </div>
+
     <div class="st-chatu8-settings-section">
-        <h4>其他设置</h4>
+        <h4>Tài nguyên Model & Sampler</h4>
         <div class="st-chatu8-field">
-            <label for="MODEL_NAME">模型文件</label>
+            <label for="MODEL_NAME">Mô hình (Checkpoint / Model)</label>
             <select id="MODEL_NAME" class="st-chatu8-select"></select>
         </div>
         <div class="st-chatu8-field">
-            <label for="comfyuisamplerName">采样方法</label>
+            <label for="comfyuisamplerName">Bộ lấy mẫu (Sampler)</label>
             <select id="comfyuisamplerName" class="st-chatu8-select"></select>
         </div>
         <div class="st-chatu8-field">
@@ -363,7 +370,7 @@
             <select id="comfyui_vae" class="st-chatu8-select"></select>
         </div>
         <div class="st-chatu8-field">
-            <label for="comfyui_scheduler">调度器 (Scheduler)</label>
+            <label for="comfyui_scheduler">Bộ điều phối (Scheduler)</label>
             <select id="comfyui_scheduler" class="st-chatu8-select"></select>
         </div>
         <div class="st-chatu8-field">
@@ -371,63 +378,64 @@
             <select id="comfyuiCLIPName" class="st-chatu8-select"></select>
         </div>
     </div>
+
     <div class="st-chatu8-settings-section">
-        <h4>生成参数</h4>
+        <h4>Thông số sinh ảnh</h4>
         <div class="st-chatu8-grid">
             <div class="st-chatu8-field">
-                <label for="comfyui_size">预设尺寸</label>
+                <label for="comfyui_size">Kích thước mẫu</label>
                 <select id="comfyui_size" class="st-chatu8-select">
-                    <option value="512x512">512x512 (1:1, 图标)</option>
-                    <option value="640x640">640x640 (1:1, 图标)</option>
-                    <option value="512x768">512x768 (2:3, 垂直)</option>
-                    <option value="768x512">768x512 (3:2, 水平)</option>
+                    <option value="512x512">512x512 (1:1, Vuông/Icon)</option>
+                    <option value="640x640">640x640 (1:1, Vuông)</option>
+                    <option value="512x768">512x768 (2:3, Dọc SD1.5)</option>
+                    <option value="768x512">768x512 (3:2, Ngang SD1.5)</option>
                     <option value="1024x1024">1024x1024 (1:1, SDXL)</option>
-                    <option value="1216x832">1216x832 (19:13, 超高清)</option>
-                    <option value="832x1216">832x1216 (13:19, 超高清)</option>
+                    <option value="1216x832">1216x832 (19:13, Ngang SDXL)</option>
+                    <option value="832x1216">832x1216 (13:19, Dọc SDXL)</option>
                 </select>
             </div>
             <div class="st-chatu8-field">
-                <label for="comfyui_width">宽度 (width)</label>
+                <label for="comfyui_width">Chiều rộng (Width)</label>
                 <input type="number" id="comfyui_width" class="st-chatu8-text-input">
             </div>
             <div class="st-chatu8-field">
-                <label for="comfyui_height">高度 (height)</label>
+                <label for="comfyui_height">Chiều cao (Height)</label>
                 <input type="number" id="comfyui_height" class="st-chatu8-text-input">
             </div>
             <div class="st-chatu8-field">
-                <label for="comfyui_steps">生成步数 (steps)</label>
+                <label for="comfyui_steps">Số bước (Steps)</label>
                 <input type="number" id="comfyui_steps" class="st-chatu8-text-input">
             </div>
             <div class="st-chatu8-field">
-                <label for="comfyui_seed">种子 (seed)</label>
+                <label for="comfyui_seed">Hạt giống (Seed)</label>
                 <input type="number" id="comfyui_seed" class="st-chatu8-text-input">
             </div>
             <div class="st-chatu8-field">
-                <label for="cfg_comfyui">CFG</label>
+                <label for="cfg_comfyui">CFG Scale</label>
                 <input type="number" id="cfg_comfyui" class="st-chatu8-text-input">
             </div>
         </div>
     </div>
 
-     <div class="st-chatu8-settings-section">
-        <h3>参考图</h3>
+    <div class="st-chatu8-settings-section">
+        <h3>Ảnh tham chiếu (IP-Adapter)</h3>
         <div class="st-chatu8-field-col">
-            <label>图片预览</label>
+            <label>Xem trước ảnh</label>
             <div id="comfyui-image-preview-container" class="st-chatu8-image-preview-container">
                 <div class="st-chatu8-image-placeholder">
                     <i class="fa-solid fa-image"></i>
-                    <span>没有选择图片</span>
+                    <span>Chưa chọn ảnh</span>
                 </div>
-                <img id="previewImage2" src="" alt="参考图预览">
+                <img id="previewImage2" src="" alt="Xem trước ảnh tham chiếu">
             </div>
             <div class="st-chatu8-image-controls">
                 <input type="file" id="imageInput2" accept="image/*" style="display:none;">
-                <button type="button" class="st-chatu8-btn" id="comfyui-select-image-btn"><i class="fa-solid fa-upload"></i> 选择图片</button>
-                <button type="button" class="st-chatu8-btn danger" id="comfyui-remove-image-btn" style="display: none;"><i class="fa-solid fa-trash"></i> 移除图片</button>
+                <button type="button" class="st-chatu8-btn" id="comfyui-select-image-btn"><i class="fa-solid fa-upload"></i> Chọn ảnh</button>
+                <button type="button" class="st-chatu8-btn danger" id="comfyui-remove-image-btn" style="display: none;"><i class="fa-solid fa-trash"></i> Xóa ảnh</button>
             </div>
         </div>
         <div class="st-chatu8-field">
-            <label for="ipa">IPA 类型</label>
+            <label for="ipa">Loại IP-Adapter</label>
             <select id="ipa" class="st-chatu8-select">
                 <option>STANDARD (medium strength)</option>
                 <option>LIGHT - SD1.5 only (low strength)</option>
@@ -438,19 +446,19 @@
             </select>
         </div>
         <div class="st-chatu8-field">
-            <label for="c_fenwei">氛围强度</label>
+            <label for="c_fenwei">Cường độ phong cách (<code>%ipa_atmosphere%</code>)</label>
             <input type="number" id="c_fenwei" class="st-chatu8-text-input">
         </div>
         <div class="st-chatu8-field">
-            <label for="c_xijie">细节强度</label>
+            <label for="c_xijie">Cường độ chi tiết (<code>%ipa_detail%</code>)</label>
             <input type="number" id="c_xijie" class="st-chatu8-text-input">
         </div>
         <div class="st-chatu8-field">
-            <label for="c_quanzhong">权重</label>
+            <label for="c_quanzhong">Trọng số chung (<code>%ipa_weight%</code>)</label>
             <input type="number" id="c_quanzhong" class="st-chatu8-text-input">
         </div>
         <div class="st-chatu8-field">
-            <label for="c_idquanzhong">FaceID 权重</label>
+            <label for="c_idquanzhong">Trọng số FaceID (<code>%faceid_weight%</code>)</label>
             <input type="number" id="c_idquanzhong" class="st-chatu8-text-input">
         </div>
     </div>

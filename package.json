@@ -1,0 +1,16 @@
+{
+  "name": "st-comfy-lite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SillyTavern ComfyUI-only Vietnamese Lite image generation extension (forked from st-chatu8 v3.2.8 under AFPL v9)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:dev": "node scripts/build.mjs --dev",
+    "check": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0",
+    "esbuild": "^0.25.0"
+  }
+}

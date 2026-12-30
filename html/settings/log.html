@@ -1,135 +1,119 @@
 <div id="ch-tab-log">
-    <!-- 生图生涯 -->
+    <!-- Thống kê sinh ảnh -->
     <div class="st-chatu8-settings-section">
-        <h3>🎨 生图生涯</h3>
+        <h3>🎨 Thống kê sinh ảnh</h3>
 
-        <!-- 汇总卡片 -->
         <div id="ch-gen-summary" style="margin-bottom: 10px;">
-            <span style="color: #888;">加载中...</span>
+            <span style="color: #888;">Đang tải...</span>
         </div>
 
-        <!-- 图例 -->
         <div id="ch-gen-legend" style="margin-bottom: 6px;"></div>
 
-        <!-- 时间维度切换 -->
         <div class="ch-period-selector">
-            <button class="ch-period-btn" data-period="day">日</button>
-            <button class="ch-period-btn" data-period="week">周</button>
-            <button class="ch-period-btn" data-period="month">月</button>
-            <button class="ch-period-btn" data-period="year">年</button>
+            <button class="ch-period-btn" data-period="day">Ngày</button>
+            <button class="ch-period-btn" data-period="week">Tuần</button>
+            <button class="ch-period-btn" data-period="month">Tháng</button>
+            <button class="ch-period-btn" data-period="year">Năm</button>
         </div>
 
-        <!-- 柱状图区域 -->
         <div id="ch-gen-chart" class="ch-chart-container">
-            <div style="text-align:center; color:#888; padding:20px 0;">加载中...</div>
+            <div style="text-align:center; color:#888; padding:20px 0;">Đang tải...</div>
         </div>
 
-        <!-- 按后端进度条 -->
         <div id="ch-gen-backends" class="ch-backend-list" style="margin-bottom: 8px;"></div>
 
-        <!-- 操作按钮 -->
         <div class="st-chatu8-field" style="margin-top: 4px;">
-            <label>操作</label>
+            <label>Thao tác</label>
             <div>
-                <button id="ch-refresh-gen-stats" class="st-chatu8-btn">刷新统计</button>
-                <button id="ch-reset-gen-stats" class="st-chatu8-btn danger">重置统计</button>
+                <button id="ch-refresh-gen-stats" class="st-chatu8-btn">Làm mới thống kê</button>
+                <button id="ch-reset-gen-stats" class="st-chatu8-btn danger">Đặt lại thống kê</button>
             </div>
         </div>
         <div class="st-chatu8-field-col" style="font-size: 12px; color: #888;">
-            <span>💡 每次生图成功自动记录，永久保存，按 日/周/月/年 查看趋势。</span>
+            <span>💡 Mỗi lần tạo ảnh thành công sẽ được tự động ghi lại để xem xu hướng theo Ngày/Tuần/Tháng/Năm.</span>
         </div>
     </div>
 
-    <!-- 调试模式 -->
+    <!-- Chế độ Debug -->
     <div class="st-chatu8-settings-section">
-        <h3>🔧 调试模式</h3>
+        <h3>🔧 Chế độ gỡ lỗi (Debug)</h3>
         <div class="st-chatu8-field">
-            <label>调试开关</label>
+            <label>Công tắc Debug</label>
             <div style="display: flex; align-items: center; gap: 10px;">
                 <label class="checkbox_label">
                     <input id="ch-debug-mode-toggle" type="checkbox" />
-                    <span>启用详细调试日志</span>
+                    <span>Ghi log gỡ lỗi chi tiết</span>
                 </label>
                 <span id="ch-debug-status" style="color: #999; font-size: 12px;"></span>
             </div>
         </div>
         <div class="st-chatu8-field">
-            <label>调试工具</label>
+            <label>Công cụ Debug</label>
             <div>
-                <button id="ch-download-debug-log" class="st-chatu8-btn" disabled>下载调试日志</button>
-                <button id="ch-clear-debug-log" class="st-chatu8-btn danger" disabled>清空调试日志</button>
+                <button id="ch-download-debug-log" class="st-chatu8-btn" disabled>Tải log Debug</button>
+                <button id="ch-clear-debug-log" class="st-chatu8-btn danger" disabled>Xóa log Debug</button>
             </div>
         </div>
         <div class="st-chatu8-field-col" style="font-size: 12px; color: #888;">
-            <span>💡 调试模式记录详细的函数执行时间和分支逻辑，开关不持久化，关闭设置页面后需重新启用。</span>
+            <span>💡 Công tắc này chỉ có hiệu lực trong phiên hiện tại (không lưu lại khi đóng trình duyệt).</span>
         </div>
     </div>
 
-    <!-- 错误收集器 -->
+    <!-- Nhật ký lỗi toàn cục -->
     <div class="st-chatu8-settings-section">
-        <h3>🚨 错误记录 <span style="font-size: 12px; color: #FFA726; font-weight: normal;">（全局监听 · 非本插件专属）</span></h3>
+        <h3>🚨 Lỗi trình duyệt <span style="font-size: 12px; color: #FFA726; font-weight: normal;">(Bắt lỗi toàn cục · không chỉ riêng extension này)</span></h3>
         <div class="st-chatu8-field-col"
             style="font-size: 12px; color: #FFB74D; background: rgba(255,167,38,0.08); border-left: 3px solid #FFA726; padding: 8px 10px; border-radius: 4px; margin-bottom: 8px; line-height: 1.6;">
             <span>
-                ⚠️ <strong>注意：</strong>此处收集的是浏览器全局错误（包括 SillyTavern 主程序、其他插件、页面脚本等），
-                <strong>并不一定是本插件报错</strong>。如需排查本插件问题，请查看下方的 <strong>「日志」</strong> 部分。
+                ⚠️ <strong>Lưu ý:</strong> Khu vực này thu thập lỗi toàn cục của trình duyệt (bao gồm SillyTavern và các extension khác). Để kiểm tra lỗi riêng của ComfyUI Lite, hãy xem mục <strong>"Nhật ký hoạt động"</strong> bên dưới.
             </span>
         </div>
         <div class="st-chatu8-field">
-            <label>错误统计</label>
+            <label>Thống kê lỗi</label>
             <div id="ch-error-stats" style="font-size: 12px; color: #666; line-height: 1.6;">
-                <span>加载中...</span>
+                <span>Đang tải...</span>
             </div>
         </div>
         <div class="st-chatu8-field">
-            <label>错误工具</label>
+            <label>Công cụ lỗi</label>
             <div>
-                <button id="ch-view-errors" class="st-chatu8-btn">查看错误详情</button>
-                <button id="ch-download-errors" class="st-chatu8-btn" disabled>下载诊断包</button>
-                <button id="ch-clear-errors" class="st-chatu8-btn danger" disabled>清空错误记录</button>
+                <button id="ch-view-errors" class="st-chatu8-btn">Xem chi tiết lỗi</button>
+                <button id="ch-download-errors" class="st-chatu8-btn" disabled>Tải gói chẩn đoán</button>
+                <button id="ch-clear-errors" class="st-chatu8-btn danger" disabled>Xóa lịch sử lỗi</button>
             </div>
-        </div>
-        <div class="st-chatu8-field-col" style="font-size: 12px; color: #888;">
-            <span>💡 自动记录浏览器运行时错误，不受普通日志清除影响，最多保存 500 条记录。下载诊断包时会附带当前日志，便于一起排查。多数错误与本插件无关，仅供参考。</span>
         </div>
     </div>
 
-    <!-- 普通日志 -->
+    <!-- Nhật ký hoạt động -->
     <div class="st-chatu8-settings-section">
-        <h3>📋 日志 <span style="font-size: 12px; color: #4FC3F7; font-weight: normal;">（← 排查本插件问题请看这里）</span></h3>
-        <div class="st-chatu8-field-col"
-            style="font-size: 12px; color: #81D4FA; background: rgba(79,195,247,0.08); border-left: 3px solid #4FC3F7; padding: 8px 10px; border-radius: 4px; margin-bottom: 8px; line-height: 1.6;">
-            <span>
-                ✅ <strong>这里才是本插件的运行日志。</strong>反馈问题时请导出此处的日志，而不是上方的「错误记录」。
-            </span>
-        </div>
+        <h3>📋 Nhật ký hoạt động <span style="font-size: 12px; color: #4FC3F7; font-weight: normal;">(Xem tại đây để xử lý lỗi ComfyUI Lite)</span></h3>
         <div class="st-chatu8-field">
-            <label>操作</label>
+            <label>Thao tác</label>
             <div>
-                <button id="ch-export-log" class="st-chatu8-btn">导出日志</button>
-                <button id="ch-clear-log" class="st-chatu8-btn danger">清空日志</button>
+                <button id="ch-export-log" class="st-chatu8-btn">Xuất nhật ký</button>
+                <button id="ch-clear-log" class="st-chatu8-btn danger">Xóa nhật ký</button>
             </div>
         </div>
         <div class="st-chatu8-field-col">
-            <label for="ch-log-textarea">日志输出</label>
+            <label for="ch-log-textarea">Nội dung nhật ký</label>
             <textarea id="ch-log-textarea" class="st-chatu8-textarea" rows="15" readonly style="font-family: monospace; font-size: 12px;"></textarea>
         </div>
     </div>
 
-    <!-- 任务管理器 -->
+    <!-- Quản lý tác vụ -->
     <div class="st-chatu8-settings-section">
-        <h3>📊 任务管理 <span id="ch-task-stats" class="st-chatu8-task-stats" style="display: none;"></span></h3>
+        <h3>📊 Quản lý hàng đợi tác vụ <span id="ch-task-stats" class="st-chatu8-task-stats" style="display: none;"></span></h3>
         <div class="st-chatu8-field">
-            <label>操作</label>
+            <label>Thao tác</label>
             <div>
-                <button id="ch-cancel-all-tasks" class="st-chatu8-btn danger">全部取消</button>
-                <button id="ch-clear-completed" class="st-chatu8-btn">清空已完成</button>
+                <button id="ch-cancel-all-tasks" class="st-chatu8-btn danger">Hủy tất cả</button>
+                <button id="ch-clear-completed" class="st-chatu8-btn">Xóa mục đã xong</button>
             </div>
         </div>
         <div class="st-chatu8-field-col">
-            <label>任务列表</label>
+            <label>Danh sách tác vụ</label>
             <div id="ch-task-list" class="st-chatu8-task-list">
-                <div class="st-chatu8-task-empty">暂无任务</div>
+                <div class="st-chatu8-task-empty">Chưa có tác vụ nào</div>
             </div>
         </div>
     </div>

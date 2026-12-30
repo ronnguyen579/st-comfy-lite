@@ -1,117 +1,107 @@
-# SillyTavern 文生图 (st-chatu8)
+# ST ComfyUI Lite (VN)
 
-**作者:** 从前跟你一样
-**版本:** 1.0.0
+Phiên bản **rút gọn, tối ưu hiệu năng và Việt hóa 100% giao diện** dành riêng cho người dùng **ComfyUI tạo ảnh tĩnh** trên [SillyTavern](https://github.com/SillyTavern/SillyTavern).
 
-这是一个为 [SillyTavern](https://github.com/SillyTavern/SillyTavern) 设计的第三方扩展，它将强大的文生图功能无缝集成到您的聊天体验中。通过简单的标记，您可以在对话中直接调用 Stable Diffusion、NovelAI 或 ComfyUI，将文字描述变为生动的图像。
-
-## ✨ 功能
-
-- **多后端支持**:
-    - **Stable Diffusion**: 通过 A1111/Forge WebUI API 连接。
-    - **NovelAI**: 支持官方及第三方 NovelAI API。
-    - **ComfyUI**: 通过导入工作流 (Workflow) 实现高度自定义的图像生成。
-- **简单易用的触发方式**: 在聊天中用自定义的开始和结束标记（如 `[prompt]`）包裹提示词，即可自动生成图片。
-- **高度可配置**:
-    - **全局设置**: 在多种后端之间轻松切换，并配置全局触发标记。
-    - **精细化参数**: 为每个后端（SD, NovelAI, ComfyUI）分别设置模型、采样器、尺寸、步数、CFG 等详细参数。
-    - **高级功能**: 支持 SD 的高清修复 (Hires. fix)、ADetailer；支持 NovelAI 的氛围参考 (Vibe Transfer)、角色参考 (Character Reference)；支持 ComfyUI 的 LORA 和自定义工作流。
-- **提示词管理**:
-    - **固定提示词**: 为每个后端设置固定的正面和负面提示词。
-    - **提示词预设**: 保存和加载多套提示词配置，方便在不同风格间切换。
-    - **动态替换**: 设置规则，自动将聊天中的特定词语替换为更适合绘画的提示词。
-- **用户体验优化**:
-    - **图片缓存**: 内置图片缓存系统，可预览、管理和下载生成的图片，并设置缓存有效期。
-    - **便捷操作**: 支持长按图片修改提示词、双击图片重新生成。
-    - **界面集成**: 在主界面添加设置入口，并提供可自定义的悬浮球按钮。
-    - **自动更新**: 启动时自动检查并提示插件更新。
-
-## 🚀 安装
-
-1.  在 SillyTavern 的扩展菜单中，从以下 URL 安装插件：
-    ```
-    https://github.com/damoshen123/st-chatu8
-    ```
-2.  重启 SillyTavern。
-3.  在扩展菜单中启用 "st-chatu8"。
-
-## 📖 使用方法
-
-核心使用流程非常简单：
-
-### 1. 打开设置面板
-
-点击侧边栏的 **“打开文生图设置”** 按钮，或通过悬浮球进入插件的设置面板。
-
-### 2. 配置后端
-
--   在 **“主要设置”** 标签页中，选择您希望使用的 **模式** (SD / NovelAI / ComfyUI)。
--   切换到对应后端的标签页 (例如 "SD")，填入您的 API 地址 (如 `http://127.0.0.1:7860`)，并点击 **“测试连接”** 确保插件可以正常通信。
--   根据您的需求，配置模型、采样器、默认尺寸等参数。
-
-### 3. 在聊天中生成图片
-
-在任意聊天消息中，使用您在 **“主要设置” -> “标记”** 中定义的 **开始标记** 和 **结束标记** (默认为 `[` 和 `]`) 来包裹您的绘图提示词。
-
-**示例:**
-
-```
-[1girl, solo, beautiful detailed eyes, looking at viewer]
-```
-
-插件会自动检测到这段内容，调用您选择的后端，并将生成的图片显示在聊天界面中。
-
-## ⚙️ 设置选项
-
-插件提供了丰富的设置选项，分布在不同的标签页中：
-
-### 主要设置
-
--   **启用插件**: 插件的总开关。
--   **模式**: 选择默认使用的文生图后端 (SD, NovelAI, ComfyUI)。
--   **标记**: 自定义用于触发图片生成的开始和结束符号。
--   **缓存管理**: 设置图片缓存的有效期，或一键清除所有缓存。
-
-### SD / NovelAI / ComfyUI 标签页
-
-每个后端都有独立的配置页面，通常包括：
-
--   **API 地址**: 连接后端服务的 URL。
--   **固定提示词**: 设置全局的正面和负面提示词，支持预设管理。
--   **提示词替换**: 定义规则，将特定文本替换为其他内容 (例如 `马` -> `horse`)。
--   **质量预设**: 快速启用/禁用通用的高质量或低质量提示词。
--   **生成参数**:
-    -   模型 (Model), VAE, 采样器 (Sampler), 调度器 (Scheduler)
-    -   图片宽度 (Width) 和高度 (Height)
-    -   采样步数 (Steps), CFG 缩放
-    -   种子 (Seed)
--   **高级选项**:
-    -   **SD**: 高清修复、面部修复 (Restore Faces)、ADetailer。
-    -   **NovelAI**: SMEA, Vibe Transfer, Character Reference 等。
-    -   **ComfyUI**: 工作流 (Workflow) 管理，允许您粘贴从 ComfyUI 导出的 API JSON。
-
-### 其他标签页
-
--   **主题设置**: 自定义设置面板的颜色主题。
--   **悬浮球**: 配置悬浮球的开关、样式和大小。
--   **图片缓存**: 查看和管理所有已生成的图片。
--   **关于**: 查看插件信息、检查更新以及获取帮助。
+> **Nguồn gốc:** Fork từ [damoshen123/st-chatu8](https://github.com/damoshen123/st-chatu8) (**v3.2.8**, tác giả gốc: **从前跟你一样**) theo giấy phép **Aladdin Free Public License (AFPL) v9**. Xem chi tiết ở mục [Giấy phép & Ghi công](#giấy-phép--ghi-công).
 
 ---
-享受在 SillyTavern 中自由创作的乐趣吧！
 
-## ACU 条目重建兼容
+## So sánh trước & sau tối ưu
 
-由 Codex 协助 yunx738 修改，2026-09-13；沿用 [Aladdin Free Public License](LICENSE)。
+| Chỉ số | Bản gốc `st-chatu8` v3.2.8 | **ST ComfyUI Lite (VN)** | Mức giảm |
+| --- | ---: | ---: | ---: |
+| `index.js` (trình duyệt tải mỗi lần mở ST) | **5,605.24 KB** (5.47 MB) | **1,563.47 KB** (1.53 MB) | **−72.1%** |
+| Số dòng source code chính | 124,020 dòng | ~67,900 dòng | **−107 module / −56,055 dòng** |
+| Code + UI + Asset (không tính `tagData/`) | 19.76 MB | **4.94 MB** | **−75.0%** |
+| Tổng working tree (gồm `tagData/` Danbooru) | 32.80 MB | **17.98 MB** | **−45.2%** |
+| Số tab cài đặt | 22 tab + Trợ lý AI | **12 tab cốt lõi (100% tiếng Việt)** | **Gọn & dễ dùng hơn** |
+| Thời gian build production (`esbuild`) | — | **~0.6 giây** | — |
 
-对于带 `ACU-[聊天标识]-` 或 `TavernDB-ACU-` 标识的生成条目，在同一世界书内按完整名称保存选择和角色绑定，避免重建时 UID 复用导致错位。识别规则不依赖表名或栏目名。
+*(Từ điển tag Danbooru `tagData/` **13.04 MB / 27 file** được giữ nguyên theo nhu cầu dùng model Illustrious / NoobAI / Pony.)*
 
-首次升级需刷新世界书并核对选择。该规则要求名称唯一且稳定；改名、重名，或名称仍相同但对应内容主体已变更时，需要重新核对。没有生成标识的条目仍按 UID 处理。
+---
 
-## 帮助与支持
+## Tính năng chính & Nâng cấp (P0)
 
--   [飞书文档](https://gxcgf4l6b2y.feishu.cn/docx/XDo7dLpvhov6AexuLu3c8mpynSC?from=from_copylink)
+### 1. Chỉ giữ lại những gì phục vụ ComfyUI ảnh tĩnh
+- **Đã giữ lại:** ComfyUI Ảnh + Inpaint, **Từ điển Tag Danbooru**, **LLM phụ tạo prompt gọn** (OpenAI-compatible), **Nhân vật / Trang phục & Worldbook**, **Prompt Trigger & Quy tắc thay thế**, **Regex**, **Bộ nhớ đệm ảnh**, **Nút nổi (FAB) cơ bản**, **Giao diện**, **Nhật ký & Quản lý tác vụ**.
+- **Đã loại bỏ triệt để:** SD WebUI (A1111/Forge), NovelAI, RunningHub (Ảnh & Video), Banana / Gemini / OpenAI / Grok / Vertex, ComfyUI Video & Video Studio, Trợ lý AI / linh vật WebGL (`.chatu8` 11.84 MB), Knowledge Base RAG (`transformers.min.js`), TTS/ASR, `msgpack.min.js`, Auto-click, Gesture Drawing.
 
-## 许可证
+### 2. Nâng cấp hiệu năng & trải nghiệm ComfyUI
+- **ComfyUI Native WebSocket (`/ws`):** Theo dõi tiến trình render từng bước thực tế (`Bước X/Y`), hiển thị ảnh preview trực tiếp và bắt lỗi `execution_error` kèm tên node ngay lập tức (tự rơi về polling `/history` nếu reverse-proxy không hỗ trợ WebSocket).
+- **Tắt probe Multi-GPU mặc định:** Không còn gửi `/mgpu/status` (timeout 1.5s) khi dùng ComfyUI cục bộ; có công tắc bật lại trong *Cài đặt chính* nếu dùng proxy đa GPU.
+- **Nén ảnh WebP:** Tùy chọn lưu ảnh đệm dạng **WebP (q=0.88)** — giảm ~70% dung lượng mà sắc nét hơn hẳn JPEG.
+- **KeepAlive thông minh:** Chỉ ping giữ kết nối ComfyUI khi tab SillyTavern đang hiển thị (`document.visibilityState === "visible"`).
+- **Đường dẫn động (`import.meta.url`):** Hoạt động đúng với **mọi tên thư mục / tên repo GitHub**.
+- **Tự di chuyển cấu hình cũ:** Nếu trên SillyTavern đã có cài đặt từ `st-chatu8`, lần chạy đầu sẽ tự sao chép phần cấu hình ComfyUI sang `st-comfy-lite`.
+- **100% tiếng Việt:** Toàn bộ 12 tab HTML, thanh menu SillyTavern, và lớp dịch runtime (`src/i18n/vi-runtime.js`) cho thông báo/modal động.
 
--   [Aladdin](LICENSE)
+---
+
+## Bảng Placeholder cho Workflow JSON của ComfyUI
+
+Hỗ trợ cả **tên tiếng Anh chuẩn mới** (khuyên dùng) lẫn tên cũ từ `st-chatu8`:
+
+| Tham số | Alias mới (tiếng Anh) | Alias cũ (tương thích ngược) |
+| --- | --- | --- |
+| Prompt dương | `"%prompt%"` | `"%prompt%"` |
+| Prompt âm | `"%negative_prompt%"` | `"%negative_prompt%"` |
+| Model / Checkpoint | `"%model%"` | `"%MODEL_NAME%"` |
+| Sampler | `"%sampler%"` | `"%sampler_name%"` |
+| Scheduler | `"%scheduler%"` | `"%scheduler%"` |
+| VAE / CLIP | `"%vae%"`, `"%clip%"` | `"%vae%"`, `"%clip%"` |
+| Kích thước | `"%width%"`, `"%height%"` | `"%width%"`, `"%height%"` |
+| Steps / CFG / Seed | `"%steps%"`, `"%cfg%"`, `"%seed%"` | `"%steps%"`, `"%cfg_scale%"`, `"%seed%"` |
+| Ảnh tham chiếu (IP-Adapter) | `"%ref_image%"` | `"%comfyuicankaotupian%"` |
+| Trọng số IP-Adapter | `"%ipa_weight%"`, `"%faceid_weight%"`, `"%ipa_detail%"`, `"%ipa_atmosphere%"` | `"%c_quanzhong%"`, `"%c_idquanzhong%"`, `"%c_xijie%"`, `"%c_fenwei%"` |
+| Inpaint | `"%inpaint_image%"`, `"%inpaint_mask%"`, `"%inpaint_denoise%"`, `"%inpaint_positive%"`, `"%inpaint_negative%"` | *(giữ nguyên)* |
+
+---
+
+## Cài đặt vào SillyTavern
+
+1. Mở SillyTavern → **Extensions** → **Install extension**.
+2. Dán URL repo GitHub của bạn (ví dụ `https://github.com/TEN_CUA_BAN/ten-repo-moi`).
+3. Khởi động lại SillyTavern, mở menu **Mở cài đặt ComfyUI Lite** → tab **ComfyUI** → nhập API URL (`http://127.0.0.1:8188`) → bấm **Kết nối & làm mới dữ liệu**.
+
+---
+
+## Đăng lên GitHub cá nhân
+
+Repo này đã đổi remote gốc từ `origin` sang `upstream` để tránh đẩy nhầm lên repo tác giả gốc. Để đăng lên repo GitHub mới của bạn:
+
+1. Tạo một repository trống trên GitHub (ví dụ `https://github.com/TEN_CUA_BAN/st-comfy-lite.git`).
+2. *(Tùy chọn)* Cập nhật trường `"homePage"` trong [manifest.json](manifest.json) thành URL repo của bạn để bật kiểm tra cập nhật tự động.
+3. Chạy:
+   ```bash
+   git remote add origin https://github.com/TEN_CUA_BAN/st-comfy-lite.git
+   git push -u origin main
+   ```
+
+---
+
+## Phát triển & Kiểm tra (Build / Verify)
+
+```bash
+npm install      # Cài esbuild và acorn (chỉ dùng khi dev)
+npm run build    # Build production -> index.js (minified)
+npm run build:dev # Build kèm sourcemap để debug
+npm run check    # Chạy 7 kiểm tra cú pháp AST, stub, CSS, tab, tiếng Việt, kích thước
+```
+
+Cấu trúc mã nguồn chính:
+- `src/index.js`: điểm vào chính
+- `src/core-bundle.js`: lõi đã lược bỏ và vá lỗi/tối ưu P0
+- `src/comfyui-ws.js`: client WebSocket `/ws` cho ComfyUI
+- `src/i18n/vi-runtime.js`: lớp dịch runtime tiếng Việt & cập nhật UI tiến trình/preview WebSocket
+- `src/stubs.js`: các hàm giữ chỗ an toàn cho module đã gỡ bỏ
+- `scripts/build.mjs`, `scripts/verify.mjs`: script build và kiểm tra tự động
+
+---
+
+## Giấy phép & Ghi công
+
+- Dự án này tuân thủ giấy phép **Aladdin Free Public License (AFPL) v9** (toàn văn xem tại [LICENSE](LICENSE)).
+- Tác giả & repo gốc: **从前跟你一样** — [damoshen123/st-chatu8](https://github.com/damoshen123/st-chatu8) (v3.2.8).
+- Được phép sao chép, chỉnh sửa và phân phối lại **miễn phí** kèm mã nguồn đầy đủ và ghi rõ nguồn gốc; **nghiêm cấm** phân phối thương mại dưới mọi hình thức.
+- Không có bất kỳ bảo hành nào. Người dùng chịu hoàn toàn trách nhiệm đối với nội dung được tạo ra.

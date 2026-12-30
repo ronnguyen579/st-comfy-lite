@@ -7,22 +7,14 @@
 @import url('./styles/about.css');
 @import url('./styles/responsive.css');
 @import url('./styles/vocabulary.css');
-@import url('./styles/banana.css');
 @import url('./styles/send_data.css');
 @import url('./styles/preset-entries.css');
 @import url('./styles/popup.css');
 @import url('./styles/collapse.css');
-@import url('./styles/vibeGroupEditor.css');
-@import url('./styles/charRefGroupEditor.css');
-@import url('./styles/knowledgeBase.css');
-@import url('./styles/help-tip.css');
-@import url('./styles/video_assets.css');
-@import url('./styles/video_assets_merger.css');
-@import url('./styles/video_frame_extractor.css');
-@import url('./styles/video_asset_gen.css');
 @import url('./styles/presetBox.css');
+@import url('./styles/promptTriggerEditor.css');
 
-/* Sub-navigation styles */
+/* Điều hướng tab con */
 .st-chatu8-sub-nav {
     display: flex;
     border-bottom: 1px solid var(--st-chatu8-border-color);
@@ -34,7 +26,6 @@
     cursor: pointer;
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
-    /* Overlap with parent border */
     color: var(--st-chatu8-text-color);
     text-decoration: none;
     transition: all 0.2s ease-in-out;
@@ -50,7 +41,7 @@
     font-weight: bold;
 }
 
-/* Sub-tab content container */
+/* Nội dung tab con */
 .st-chatu8-sub-tab-content {
     display: none;
 }
@@ -59,24 +50,18 @@
     display: block;
 }
 
-/* User 人设生成 - 类型选择器样式 */
-.ch-persona-gen-type-selector {
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.ch-persona-gen-type-selector label {
-    font-weight: 500;
-    color: var(--st-chatu8-text-primary);
-}
-
-/* 统一控制 token 占用的样式 */
+/* Hiển thị số lượng token */
 .st-chatu8-token-display {
     font-size: 0.85em;
     color: inherit;
     margin-top: 4px;
     opacity: 0.8;
     font-weight: 600;
+}
+
+/* Thanh tiến trình & preview ComfyUI WebSocket trực tiếp */
+.st-comfy-ws-progress {
+    font-size: 0.85em;
+    opacity: 0.9;
+    margin-top: 4px;
 }
