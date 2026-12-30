@@ -24,9 +24,7 @@ export const injectHelpTips = noop;
 export const removeHelpTips = noop;
 export const initHelpTipInteractions = noop;
 
-// Gesture / ClickTrigger (đã loại bỏ)
-export const initClickTriggerMonitor = noop;
-export const stopClickTriggerMonitor = noop;
+// Gesture (đã loại bỏ)
 export const initGestureMonitor = noop;
 export const stopGestureMonitor = noop;
 export const recordGesture = noop;
