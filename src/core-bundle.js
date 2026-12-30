@@ -10829,7 +10829,7 @@ function applyFabSettings() {
   });
   if (String(settings3.enable_chatu8_fab) === "true") {
     fab.show();
-    const videoModeEnabled = settings3.enable_chatu8_fab_video === true || settings3.enable_chatu8_fab_video === "true";
+    const videoModeEnabled = false;
     syncFabModeSettingsVisibility(videoModeEnabled);
     if (videoModeEnabled) {
       fab.addClass("st-chatu8-fab-video-mode");
@@ -10960,7 +10960,7 @@ function updateFabSize(size) {
     console.error("[st-chatu8][updateFabSize] FAB element not found!");
     return;
   }
-  const videoModeEnabled = settings3.enable_chatu8_fab_video === true || settings3.enable_chatu8_fab_video === "true";
+  const videoModeEnabled = false;
   debugLog("ui_common.updateFabSize", "\u66F4\u65B0\u60AC\u6D6E\u7403\u5C3A\u5BF8", { size, videoModeEnabled });
   const originalTransition = fab[0].style.transition;
   fab[0].style.transition = "none";
@@ -68059,6 +68059,7 @@ async function main() {
     legacy.mode = "comfyui";
     legacy.videoChannel = "none";
     legacy.enable_chatu8_desktop_pet = false;
+    legacy.enable_chatu8_fab_video = false;
     extension_settings121[extensionName] = legacy;
     console.log("[st-comfy-lite] Đã tự động di chuyển cấu hình ComfyUI từ st-chatu8 cũ.");
   }
@@ -68066,6 +68067,7 @@ async function main() {
   mergedSettings.mode = "comfyui";
   mergedSettings.videoChannel = "none";
   mergedSettings.enable_chatu8_desktop_pet = false;
+  mergedSettings.enable_chatu8_fab_video = false;
   const videoPathsMigrated = normalizeFabVideoPaths(mergedSettings);
   if (videoPathsMigrated) {
     console.log("[st-chatu8] \u81EA\u52A8\u8FC1\u79FB\u65E7\u7248\u89C6\u9891\u914D\u7F6E\u8DEF\u5F84 -> .chatu8");

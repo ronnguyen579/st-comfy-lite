@@ -162,6 +162,13 @@ if (badRefs.length === 0) {
     fail(`Còn tham chiếu asset đã xóa: ${badRefs.join(", ")}`);
 }
 
+// 8. Kiểm tra nút nổi (FAB) #st-chatu8-fab có mặt trong settings.html
+if (/id="st-chatu8-fab"/.test(settingsHtml)) {
+    pass("settings.html có chứa phần tử nút nổi #st-chatu8-fab.");
+} else {
+    fail("Thiếu phần tử #st-chatu8-fab trong settings.html!");
+}
+
 console.log("\n=== BÁO CÁO KÍCH THƯỚC ===");
 console.log(`index.js (production minified): ${(indexBytes / 1024).toFixed(2)} KB (${(indexBytes / 1048576).toFixed(2)} MB)`);
 console.log(`src/core-bundle.js (source):    ${(coreBytes / 1024).toFixed(2)} KB`);
