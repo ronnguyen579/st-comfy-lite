@@ -156,7 +156,7 @@ import { eventSource as eventSource48 } from "../../../../script.js";
 import {
   init_aiAssistant, initAiAssistant, init_tts, initializeTTS, init_asr, initializeASR,
   init_configUIRefresh, configUIRefresh_exports, refreshAffectedUI, injectHelpTips, removeHelpTips, initHelpTipInteractions,
-  initAutoLLMClick, initClickTriggerMonitor, stopClickTriggerMonitor, initGestureMonitor, stopGestureMonitor, recordGesture, playOpeningVideo,
+  initClickTriggerMonitor, stopClickTriggerMonitor, initGestureMonitor, stopGestureMonitor, recordGesture, playOpeningVideo,
   init_gorkVideo, setGorkTriggerGeneration, showGorkVideoDialog,
   init_comfyuiVideo, comfyuiVideo_exports, generateComfyUIRefVideo, initComfyUIVideoUI,
   init_runninghubVideo, runninghubVideo_exports, generateRunningHubRefVideo,
@@ -2110,6 +2110,7 @@ var init_config = __esm({
       // 仅对生图请求生效：历史消息中保留 <image> 标签原文作为参考（当前正文仍按正则清理）
       enablePregen: "false",
       autoLLMImageGen: "false",
+      autoLLMMinLength: 50,
       // 自动LLM请求生图
       imageAlignment: "center",
       // 图片对齐方式：left（靠左）、center（居中）、right（靠右）
@@ -64970,6 +64971,103 @@ init_comfyui();
 init_banana();
 init_runninghub();
 
+// utils/iframe/autoLLMClick.js
+init_config();
+init_promptReq();
+init_debugLogger();
+var processedAutoLLMMessageIds = /* @__PURE__ */ new Set();
+var generationStartChatLength = 0;
+var generationStartSwipesLength = 0;
+var autoLLMClickListenersRegistered = false;
+function isAutoLLMPluginEnabled() {
+  const scriptEnabled = extension_settings120[extensionName]?.scriptEnabled;
+  return scriptEnabled === true || scriptEnabled === "true";
+}
+function isAutoLLMImageGenEnabled() {
+  if (!isAutoLLMPluginEnabled()) return false;
+  const val = extension_settings120[extensionName]?.autoLLMImageGen;
+  return val === true || val === "true";
+}
+async function findAutoLLMMessageElement(messageId) {
+  const maxWaitMs = 1500;
+  const intervalMs = 50;
+  const startTime = Date.now();
+  while (Date.now() - startTime < maxWaitMs) {
+    const el = document.querySelector(`div.mes[mesid="${messageId}"] .mes_text`);
+    if (el) return el;
+    await new Promise((resolve) => setTimeout(resolve, intervalMs));
+  }
+  return null;
+}
+function initAutoLLMClick() {
+  if (autoLLMClickListenersRegistered) return;
+  autoLLMClickListenersRegistered = true;
+  eventSource49.on(event_types7.GENERATION_STARTED, (data) => {
+    const context = getContext24();
+    const chatArr = context?.chat;
+    if (chatArr && chatArr.length > 0) {
+      generationStartChatLength = chatArr.length;
+      const lastMessage = chatArr[generationStartChatLength - 1];
+      generationStartSwipesLength = lastMessage?.swipes?.length || 0;
+      processedAutoLLMMessageIds.delete(generationStartChatLength - 1);
+      if (typeof data === "number" && !isNaN(data) && data > 0) {
+        processedAutoLLMMessageIds.delete(data - 1);
+      }
+    } else {
+      generationStartChatLength = 0;
+      generationStartSwipesLength = 0;
+    }
+  });
+  eventSource49.on(event_types7.GENERATION_ENDED, async (data) => {
+    const context = getContext24();
+    const chatArr = context?.chat;
+    const currentChatLength = chatArr?.length || 0;
+    const currentLastMessage = chatArr && chatArr.length > 0 ? chatArr[chatArr.length - 1] : null;
+    const currentSwipesLength = currentLastMessage?.swipes?.length || 0;
+    const isChatIncreased = currentChatLength > generationStartChatLength;
+    const isSwipesIncreased = !isChatIncreased && currentSwipesLength > generationStartSwipesLength;
+    if (!isChatIncreased && !isSwipesIncreased) return;
+    if (!isAutoLLMImageGenEnabled()) return;
+    let messageId = -1;
+    if (typeof data === "number" && !isNaN(data) && data > 0) {
+      messageId = data - 1;
+    } else if (chatArr && chatArr.length > 0) {
+      messageId = chatArr.length - 1;
+    }
+    if (messageId < 0 || processedAutoLLMMessageIds.has(messageId)) return;
+    const targetMessage = chatArr?.[messageId];
+    if (!targetMessage) return;
+    const messageContent = targetMessage.mes;
+    const minLen = Math.max(0, Number(extension_settings120[extensionName]?.autoLLMMinLength ?? 50) || 0);
+    if (!messageContent || messageContent.length < minLen) {
+      console.log(`[st-comfy-lite] Bỏ qua tự gọi LLM phụ vì tin nhắn quá ngắn (${messageContent?.length || 0} < ${minLen} ký tự).`);
+      return;
+    }
+    if (String(extension_settings120[extensionName]?.insertOriginalText) !== "true") {
+      extension_settings120[extensionName].insertOriginalText = "true";
+      const insertTextSwitch = document.getElementById("insertOriginalText");
+      if (insertTextSwitch) insertTextSwitch.checked = true;
+      try {
+        saveSettingsDebounced75();
+      } catch (e) {
+        console.warn("[st-comfy-lite] Không lưu được cài đặt insertOriginalText:", e);
+      }
+    }
+    const el = await findAutoLLMMessageElement(messageId);
+    if (!el) return;
+    processedAutoLLMMessageIds.add(messageId);
+    try {
+      handlePromptRequest(el, "gesture1", { source: "auto", isAuto: true, skipDemandPopup: true });
+    } catch (error) {
+      console.error("[st-comfy-lite] handlePromptRequest thất bại:", error);
+    }
+  });
+  eventSource49.on(event_types7.CHAT_CHANGED, () => {
+    processedAutoLLMMessageIds.clear();
+  });
+  console.log("[st-comfy-lite] Đã khởi tạo autoLLMClick.");
+}
+
 // utils/ui.js
 var settings2;
 var currentPreviewTheme2 = {};
@@ -65305,7 +65403,7 @@ async function initUI({ check_update: check_update2 }) {
       settings2.theme_id = "\u9ED8\u8BA4-\u767D\u5929";
     }
     applyTheme(settings2.themes[settings2.theme_id]);
-    const mainKeys = ["scriptEnabled", "helpTipsEnabled", "disablePluginToast", "newlineFixEnabled", "mode", "client", "displayMode", "heavyFrontendMode", "insertOriginalText", "dbclike", "collapseImage", "zidongdianji", "zidongdianji2", "longPressToEdit", "clickToPreview", "startTag", "endTag", "cache", "sdUrl", "st_chatu8_sd_auth", "comfyuiUrl", "comfyui_max_concurrency", "comfyui_timeout", "novelaiApi", "novelaisite", "novelaiOtherSite", "enableCloudQueue", "cloudQueueUrl", "cloudQueueGreeting", "showQueueGreeting", "novelaimode", "novelai_v5_effort", "novelai_sampler", "Schedule", "novelai_v5_schedule", "nai3Scale", "cfg_rescale", "AI_use_coords", "sm", "dyn", "nai3Variety", "nai3Deceisp", "sd_cwidth", "sd_cheight", "sd_csteps", "sd_cseed", "sdCfgScale", "restoreFaces", "novelai_width", "novelai_height", "novelai_steps", "novelai_seed", "nai3VibeTransfer", "enableVibeGroupTransfer", "randomVibeGroup", "normalizeRefStrength", "InformationExtracted", "ReferenceStrength", "nai3CharRef", "nai5PreciseCharRef", "nai3StylePerception", "comfyui_width", "comfyui_height", "comfyui_steps", "comfyui_seed", "cfg_comfyui", "worker", "ipa", "c_fenwei", "c_xijie", "c_quanzhong", "c_idquanzhong", "AQT_sd", "UCP_sd", "AQT_novelai", "UCP_novelai", "AQT_comfyui", "UCP_comfyui", "addFurryDataset", "sd_cupscale_factor", "sd_chires_fix", "sd_chires_steps", "sd_cdenoising_strength", "sd_cclip_skip", "sd_cadetailer", "worldBookEnabled", "ai_temperature", "ai_top_p", "ai_presence_penalty", "ai_frequency_penalty", "ai_stream", "ai_private", "ai_token", "vocabulary_search_startswith", "vocabulary_search_limit", "vocabulary_search_sort", "enablePregen", "autoLLMImageGen", "randomYushe", "aiAutonomousResolution", "videoChannel", "imageAlignment", "imageSizeScale", "imageGenInterval", "translation_system_prompt", "ai_test_system", "ai_test_user", "ai_test_output", "jiuguanchucun", "vibeJiuguanchucun", "convertToJpegStorage", "compressToWebp", "comfyuiMultiGpuEnabled", "weilin_lora_fix"];
+    const mainKeys = ["scriptEnabled", "helpTipsEnabled", "disablePluginToast", "newlineFixEnabled", "mode", "client", "displayMode", "heavyFrontendMode", "insertOriginalText", "dbclike", "collapseImage", "zidongdianji", "zidongdianji2", "longPressToEdit", "clickToPreview", "startTag", "endTag", "cache", "sdUrl", "st_chatu8_sd_auth", "comfyuiUrl", "comfyui_max_concurrency", "comfyui_timeout", "novelaiApi", "novelaisite", "novelaiOtherSite", "enableCloudQueue", "cloudQueueUrl", "cloudQueueGreeting", "showQueueGreeting", "novelaimode", "novelai_v5_effort", "novelai_sampler", "Schedule", "novelai_v5_schedule", "nai3Scale", "cfg_rescale", "AI_use_coords", "sm", "dyn", "nai3Variety", "nai3Deceisp", "sd_cwidth", "sd_cheight", "sd_csteps", "sd_cseed", "sdCfgScale", "restoreFaces", "novelai_width", "novelai_height", "novelai_steps", "novelai_seed", "nai3VibeTransfer", "enableVibeGroupTransfer", "randomVibeGroup", "normalizeRefStrength", "InformationExtracted", "ReferenceStrength", "nai3CharRef", "nai5PreciseCharRef", "nai3StylePerception", "comfyui_width", "comfyui_height", "comfyui_steps", "comfyui_seed", "cfg_comfyui", "worker", "ipa", "c_fenwei", "c_xijie", "c_quanzhong", "c_idquanzhong", "AQT_sd", "UCP_sd", "AQT_novelai", "UCP_novelai", "AQT_comfyui", "UCP_comfyui", "addFurryDataset", "sd_cupscale_factor", "sd_chires_fix", "sd_chires_steps", "sd_cdenoising_strength", "sd_cclip_skip", "sd_cadetailer", "worldBookEnabled", "ai_temperature", "ai_top_p", "ai_presence_penalty", "ai_frequency_penalty", "ai_stream", "ai_private", "ai_token", "vocabulary_search_startswith", "vocabulary_search_limit", "vocabulary_search_sort", "enablePregen", "autoLLMImageGen", "autoLLMMinLength", "randomYushe", "aiAutonomousResolution", "videoChannel", "imageAlignment", "imageSizeScale", "imageGenInterval", "translation_system_prompt", "ai_test_system", "ai_test_user", "ai_test_output", "jiuguanchucun", "vibeJiuguanchucun", "convertToJpegStorage", "compressToWebp", "comfyuiMultiGpuEnabled", "weilin_lora_fix"];
     mainKeys.forEach((key) => {
       const element = document.getElementById(key);
       if (element) {
@@ -66163,6 +66261,11 @@ async function initUI({ check_update: check_update2 }) {
     saveSettingsDebounced75();
     toastr.info(isEnabled ? "Đã bật dò tìm proxy Multi-GPU (/mgpu/status)." : "Đã tắt dò tìm proxy Multi-GPU để giảm độ trễ kết nối.");
   });
+  settingsModal.find("#autoLLMMinLength").on("change input", function() {
+    const val = Math.max(0, parseInt($(this).val(), 10) || 0);
+    settings2.autoLLMMinLength = val;
+    saveSettingsDebounced75();
+  });
   settingsModal.find("#autoLLMImageGen").on("change", async function() {
     const isEnabled = $(this).prop("checked");
     settings2.autoLLMImageGen = isEnabled.toString();
@@ -66211,7 +66314,7 @@ async function initUI({ check_update: check_update2 }) {
         saveSettingsDebounced75();
       }
       if (hasAutoClickTurnedOff) {
-        toastr.info("\u5DF2\u5F00\u542F\u300C\u542F\u7528\u6D41\u5F0F\u9884\u751F\u6210\u300D\uFF0C\u5DF2\u81EA\u52A8\u5173\u95ED\u300C\u81EA\u52A8\u70B9\u51FB\u751F\u6210\u300D\u4EE5\u907F\u514D\u529F\u80FD\u91CD\u590D", "\u529F\u80FD\u4E92\u65A5\u63D0\u793A");
+        toastr.info('Đã bật "Tạo ảnh trước khi stream kết thúc" — tự động tắt "Tự động bấm nút tạo ảnh" để tránh vẽ trùng.', "Thông báo tương thích");
         addLog("[\u8BBE\u7F6E] \u5F00\u542F\u6D41\u5F0F\u9884\u751F\u6210\uFF0C\u5DF2\u81EA\u52A8\u5173\u95ED\u81EA\u52A8\u70B9\u51FB");
       } else {
         addLog("[\u8BBE\u7F6E] \u5F00\u542F\u6D41\u5F0F\u9884\u751F\u6210");
@@ -66234,7 +66337,7 @@ async function initUI({ check_update: check_update2 }) {
         saveSettingsDebounced75();
       }
       if (hasPregenTurnedOff) {
-        toastr.info("\u5DF2\u5F00\u542F\u300C\u81EA\u52A8\u70B9\u51FB\u751F\u6210\u300D\uFF0C\u5DF2\u81EA\u52A8\u5173\u95ED\u300C\u542F\u7528\u6D41\u5F0F\u9884\u751F\u6210\u300D\u4EE5\u907F\u514D\u529F\u80FD\u91CD\u590D", "\u529F\u80FD\u4E92\u65A5\u63D0\u793A");
+        toastr.info('Đã bật "Tự động bấm nút tạo ảnh" — tự động tắt "Tạo ảnh trước khi stream kết thúc" để tránh vẽ trùng.', "Thông báo tương thích");
         addLog("[\u8BBE\u7F6E] \u5F00\u542F\u81EA\u52A8\u70B9\u51FB\u751F\u6210\uFF0C\u5DF2\u81EA\u52A8\u5173\u95ED\u6D41\u5F0F\u9884\u751F\u6210");
       } else {
         addLog("[\u8BBE\u7F6E] \u5F00\u542F\u81EA\u52A8\u70B9\u51FB\u751F\u6210");
