@@ -17160,19 +17160,87 @@ var init_wordReplacement = __esm({
 });
 
 // utils/imageInserter.js
-
-
-
+var COT_TAG_PATTERN = "(?:think(?:ing)?|cot|thought|thoughts|reasoning|scratchpad|inner_thoughts?|reflection|analysis|details|motion_trajectory|video_asset_think|Tag_think|pipeline_trace|latent_analysis)";
+var COT_BLOCK_RE = new RegExp(`<(${COT_TAG_PATTERN})\\b[^>]*>[\\s\\S]*?<\\/\\1>`, "gi");
+var COT_CLOSE_PREFIX_RE = new RegExp(`^[\\s\\S]*?<\\/${COT_TAG_PATTERN}>`, "i");
+var COT_DOM_SELECTOR = "details, summary, think, thinking, cot, thought, thoughts, reasoning, scratchpad, inner_thought, inner_thoughts, .mes_reasoning, .mes_reasoning_details, .mes_reasoning_content, .cot, .cot-box, .thinking-box, .think-box";
+function getCotExcludedRanges(text) {
+  if (!text || typeof text !== "string") return [];
+  const ranges = [];
+  const re = new RegExp(COT_BLOCK_RE.source, "gi");
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    ranges.push([m.index, m.index + m[0].length]);
+  }
+  if (ranges.length === 0) {
+    const closeMatch = text.match(COT_CLOSE_PREFIX_RE);
+    if (closeMatch) {
+      ranges.push([0, closeMatch[0].length]);
+    }
+  }
+  ranges.sort((a, b) => a[0] - b[0]);
+  const merged = [];
+  for (const r of ranges) {
+    if (merged.length === 0 || r[0] > merged[merged.length - 1][1]) {
+      merged.push([r[0], r[1]]);
+    } else {
+      merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], r[1]);
+    }
+  }
+  return merged;
+}
+function isOffsetInsideCot(start, end, ranges) {
+  for (const [rStart, rEnd] of ranges) {
+    if (start < rEnd && end > rStart) return true;
+  }
+  return false;
+}
+function findOutsideCot(text, needle, startOffset, ranges) {
+  if (!text || !needle) return -1;
+  let pos = Math.max(0, startOffset || 0);
+  while (pos <= text.length) {
+    const idx = text.indexOf(needle, pos);
+    if (idx === -1) return -1;
+    if (!isOffsetInsideCot(idx, idx + needle.length, ranges)) {
+      return idx;
+    }
+    pos = idx + needle.length;
+  }
+  return -1;
+}
+function getSafeStoryEndOffset(text, ranges) {
+  if (!text) return 0;
+  let end = text.length;
+  for (let i = ranges.length - 1; i >= 0; i--) {
+    const [rStart, rEnd] = ranges[i];
+    if (end <= rEnd && rStart < end) {
+      const trailing = text.slice(rEnd).trim();
+      if (!trailing) {
+        end = rStart;
+      }
+    }
+  }
+  return end;
+}
+function getLeadingCotEndOffset(text, ranges) {
+  let offset = 0;
+  for (const [rStart, rEnd] of ranges) {
+    if (text.slice(offset, rStart).trim() === "") {
+      offset = rEnd;
+    } else {
+      break;
+    }
+  }
+  return offset;
+}
 function removeThinkingText(text) {
   if (!text || typeof text !== "string") return text;
   let result = text;
-  const thinkTagRegex = /<think(?:ing)?[\s\S]*?<\/think(?:ing)?>/gi;
-  result = result.replace(thinkTagRegex, "");
-  const thinkingRegex = /^[\s\S]*?<\/think(?:ing)?>/i;
+  result = result.replace(new RegExp(COT_BLOCK_RE.source, "gi"), "");
   const beforeThinking = result;
-  result = result.replace(thinkingRegex, "");
+  result = result.replace(COT_CLOSE_PREFIX_RE, "");
   if (result !== beforeThinking) {
-    console.log("[imageInserter] Removed thinking text, length:", beforeThinking.length, "-> new length:", result.length);
+    console.log("[imageInserter] Removed CoT/thinking text, length:", beforeThinking.length, "-> new length:", result.length);
   }
   const beforeCommentRemoval = result;
   result = result.replace(/<!--[\s\S]*?-->/g, "");
@@ -17206,11 +17274,9 @@ function removeThinkingText(text) {
 function removeThinkingTextOnly(text) {
   if (!text || typeof text !== "string") return text;
   let result = text;
-  const thinkTagRegex = /<(?:think(?:ing)?|motion_trajectory|video_asset_think|Tag_think|pipeline_trace|latent_analysis)\b[^>]*>[\s\S]*?<\/(?:think(?:ing)?|motion_trajectory|video_asset_think|Tag_think|pipeline_trace|latent_analysis)>/gi;
-  result = result.replace(thinkTagRegex, "");
-  const thinkingRegex = /^[\s\S]*?<\/(?:think(?:ing)?|motion_trajectory|video_asset_think|Tag_think|pipeline_trace|latent_analysis)>/i;
+  result = result.replace(new RegExp(COT_BLOCK_RE.source, "gi"), "");
   const beforeThinking = result;
-  result = result.replace(thinkingRegex, "");
+  result = result.replace(COT_CLOSE_PREFIX_RE, "");
   if (result !== beforeThinking) {
     console.log("[imageInserter] Removed thinking text only, length:", beforeThinking.length, "-> new length:", result.length);
   }
@@ -17809,8 +17875,16 @@ async function insertImagesIntoElement(rootElement, images) {
   const walker = doc.createTreeWalker(rootElement, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
     acceptNode: function(node) {
       const parentTag = node.parentElement?.tagName;
-      if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== "BR") {
-        return NodeFilter.FILTER_SKIP;
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        if (node.matches?.(COT_DOM_SELECTOR)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (node.tagName !== "BR") {
+          return NodeFilter.FILTER_SKIP;
+        }
+      }
+      if (node.parentElement?.closest?.(COT_DOM_SELECTOR)) {
+        return NodeFilter.FILTER_REJECT;
       }
       if (parentTag === "SCRIPT" || parentTag === "STYLE" || parentTag === "BUTTON" || node.parentElement?.classList.contains("image-tag-button") || node.parentElement?.classList.contains("st-chatu8-image-span")) {
         return NodeFilter.FILTER_REJECT;
@@ -17851,21 +17925,8 @@ async function insertImagesIntoElement(rootElement, images) {
     console.log(`[insertImagesIntoElement] Excluded first <div> text from matching (removed ${firstDivEndOffset - firstDivStartOffset} chars)`);
   }
   logicalTextForMatch = removeThinkingTextOnly(logicalTextForMatch);
-  let thinkingEndOffsetDOM = 0;
-  {
-    let tempText = logicalText;
-    tempText = tempText.replace(/<think(?:ing)?[\s\S]*?<\/think(?:ing)?>/gi, "");
-    const thinkEndMatch = tempText.match(/^[\s\S]*<\/think(?:ing)?>/i);
-    if (thinkEndMatch) {
-      thinkingEndOffsetDOM = thinkEndMatch[0].length;
-    }
-    if (thinkingEndOffsetDOM === 0) {
-      const originalThinkMatch = logicalText.match(/^[\s\S]*<\/think(?:ing)?>/i);
-      if (originalThinkMatch) {
-        thinkingEndOffsetDOM = originalThinkMatch[0].length;
-      }
-    }
-  }
+  const cotRangesDOM = getCotExcludedRanges(logicalText);
+  let thinkingEndOffsetDOM = getLeadingCotEndOffset(logicalText, cotRangesDOM);
   const elKey = generateElKey2(logicalText);
   if (elKey) {
     try {
@@ -17900,15 +17961,16 @@ async function insertImagesIntoElement(rootElement, images) {
         baseOffsetDOM = thinkingEndOffsetDOM + contentMatchDOM[0].length;
       }
       const searchStartOffset = Math.max(baseOffsetDOM, firstDivEndOffset > 0 ? firstDivEndOffset : 0);
-      let lineIndexInOriginal = logicalText.indexOf(matchedLine, searchStartOffset);
+      let lineIndexInOriginal = findOutsideCot(logicalText, matchedLine, searchStartOffset, cotRangesDOM);
       if (lineIndexInOriginal === -1) {
-        lineIndexInOriginal = logicalText.indexOf(matchedLine);
+        lineIndexInOriginal = findOutsideCot(logicalText, matchedLine, 0, cotRangesDOM);
       }
       if (lineIndexInOriginal !== -1) {
         correctEndIndex = lineIndexInOriginal + matchedLine.length;
         console.log(`[insertImagesIntoElement] Remapped endIndex: ${matchResult.endIndex} -> ${correctEndIndex}`);
       } else {
-        console.warn(`[insertImagesIntoElement] Could not find matched line in original logicalText, using original endIndex`);
+        correctEndIndex = getSafeStoryEndOffset(logicalText, cotRangesDOM);
+        console.warn(`[insertImagesIntoElement] Matched line not found outside CoT, using safe story end: ${correctEndIndex}`);
       }
       matches.push({
         endIndex: correctEndIndex,
@@ -18306,22 +18368,9 @@ async function saveImageGroup(images, logicalText, el) {
           const allImages = [...lockedImages, ...images];
           console.log("[imageInserter] Total images to insert:", allImages.length, "(locked:", lockedImages.length, ", new:", images.length, ")");
           const mesForMatch = removeThinkingText(mes);
-          let thinkingEndOffset = 0;
-          {
-            let tempText = mes;
-            tempText = tempText.replace(/<think(?:ing)?[\s\S]*?<\/think(?:ing)?>/gi, "");
-            const thinkingEndMatch = tempText.match(/^[\s\S]*<\/think(?:ing)?>/i);
-            if (thinkingEndMatch) {
-              thinkingEndOffset = thinkingEndMatch[0].length;
-            }
-            if (thinkingEndOffset === 0) {
-              const originalThinkMatch = mes.match(/^[\s\S]*<\/think(?:ing)?>/i);
-              if (originalThinkMatch) {
-                thinkingEndOffset = originalThinkMatch[0].length;
-              }
-            }
-            console.log("[imageInserter] insertOriginalText: thinkingEndOffset =", thinkingEndOffset);
-          }
+          const cotRanges = getCotExcludedRanges(mes);
+          let thinkingEndOffset = getLeadingCotEndOffset(mes, cotRanges);
+          console.log("[imageInserter] insertOriginalText: thinkingEndOffset =", thinkingEndOffset, "cotRanges =", cotRanges.length);
           let searchStartOffset = thinkingEndOffset;
           const textAfterThinking = mes.substring(thinkingEndOffset);
           const contentMatch = textAfterThinking.match(/^[\s\S]*?<content>\s*/i);
@@ -18335,17 +18384,18 @@ async function saveImageGroup(images, logicalText, el) {
             if (matchResult) {
               let correctEndIndex = matchResult.endIndex;
               const matchedLine = matchResult.matchedLine;
-              const lineIndexInOriginal = mes.indexOf(matchedLine, searchStartOffset);
+              let lineIndexInOriginal = findOutsideCot(mes, matchedLine, searchStartOffset, cotRanges);
               if (lineIndexInOriginal !== -1) {
                 correctEndIndex = lineIndexInOriginal + matchedLine.length;
                 console.log(`[imageInserter] insertOriginalText: Remapped endIndex: ${matchResult.endIndex} -> ${correctEndIndex} (searchFrom: ${searchStartOffset})`);
               } else {
-                const fallbackIndex = mes.indexOf(matchedLine);
+                const fallbackIndex = findOutsideCot(mes, matchedLine, 0, cotRanges);
                 if (fallbackIndex !== -1) {
                   correctEndIndex = fallbackIndex + matchedLine.length;
-                  console.warn(`[imageInserter] insertOriginalText: Fallback full search, endIndex: ${correctEndIndex}`);
+                  console.warn(`[imageInserter] insertOriginalText: Fallback non-CoT search, endIndex: ${correctEndIndex}`);
                 } else {
-                  console.warn(`[imageInserter] insertOriginalText: Could not find matched line in original mes, using original endIndex`);
+                  correctEndIndex = getSafeStoryEndOffset(mes, cotRanges);
+                  console.warn(`[imageInserter] insertOriginalText: Matched line not found outside CoT, inserting at safe story end: ${correctEndIndex}`);
                 }
               }
               matchResults.push({
@@ -48281,8 +48331,16 @@ async function findAndReplaceInElement(rootElement, imageAlt = "Generated Image"
     acceptNode: function(node) {
       const parent = node.parentElement;
       const parentTag = parent?.tagName;
-      if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== "BR") {
-        return NodeFilter.FILTER_SKIP;
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        if (node.matches?.(COT_DOM_SELECTOR)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (node.tagName !== "BR") {
+          return NodeFilter.FILTER_SKIP;
+        }
+      }
+      if (parent?.closest?.(COT_DOM_SELECTOR)) {
+        return NodeFilter.FILTER_REJECT;
       }
       if (CODE_RELATED_TAGS.has(parentTag)) {
         return NodeFilter.FILTER_REJECT;
