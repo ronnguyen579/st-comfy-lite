@@ -57574,7 +57574,7 @@ async function handleExportLog() {
     return;
   }
   const { extension_settings: extension_settings122 } = await import("../../../extensions.js");
-  const settings3 = extension_settings122["st-chatu8"] || {};
+  const settings3 = extension_settings122[extensionName] || {};
   let settingsInfo = "========== st-chatu8 \u63D2\u4EF6\u8BBE\u7F6E\u4FE1\u606F ==========\n";
   const extensionVersion = await getLocalExtensionVersion();
   settingsInfo += `1. \u667A\u7ED8\u59EC\u7684\u7248\u672C: ${extensionVersion} (\u6839\u636Emanifest.json)
@@ -62243,7 +62243,7 @@ function handleDoubleClick(e, targetElement, clickPoint) {
   console.group("[\u70B9\u51FB\u89E6\u53D1] \u2705 \u53CC\u51FB\u89E6\u53D1\u6210\u529F");
   console.log("\u5750\u6807:", clickPoint, "| \u4E8B\u4EF6\u7C7B\u578B:", e.type);
   logElementDetails("[\u70B9\u51FB\u89E6\u53D1]", targetElement, "\u5C06\u5C55\u793A\u5F39\u7A97\u7684\u76EE\u6807\u5143\u7D20");
-  const stContext = getContext21();
+  const stContext = getContext24();
   console.log("[\u70B9\u51FB\u89E6\u53D1] SillyTavern \u4E0A\u4E0B\u6587:", {
     chatLength: stContext?.chat?.length,
     characterName: stContext?.name2,
@@ -62289,7 +62289,7 @@ function bindClickTrigger(element, doc = document) {
       \u7ED1\u5B9A\u5143\u7D20className: element.className
     });
     logElementDetails("[\u70B9\u51FB\u89E6\u53D1]", e.target, "\u5B9E\u9645\u70B9\u51FB\u5143\u7D20 (e.target)");
-    const context = getContext21();
+    const context = getContext24();
     console.log("[\u70B9\u51FB\u89E6\u53D1] SillyTavern Context:", {
       chatLength: context?.chat?.length,
       characterName: context?.name2,
@@ -62402,9 +62402,19 @@ function scanClickTriggerElements() {
   if (count > 0) {
   }
 }
+var clickTriggerEventsBound = false;
 function initClickTriggerMonitor() {
-  console.log("[\u70B9\u51FB\u89E6\u53D1] ====== \u521D\u59CB\u5316\u70B9\u51FB\u89E6\u53D1\u76D1\u63A7 ======");
+  console.log("[ClickTrigger] Khởi tạo theo dõi double-click / chạm 3 lần");
   isMonitorActive = true;
+  if (!clickTriggerEventsBound && typeof eventSource49 !== "undefined" && typeof event_types7 !== "undefined") {
+    clickTriggerEventsBound = true;
+    const rescanSoon = () => {
+      if (isMonitorActive) setTimeout(() => { try { scanClickTriggerElements(); } catch {} }, 100);
+    };
+    if (event_types7.CHARACTER_MESSAGE_RENDERED) eventSource49.on(event_types7.CHARACTER_MESSAGE_RENDERED, rescanSoon);
+    if (event_types7.USER_MESSAGE_RENDERED) eventSource49.on(event_types7.USER_MESSAGE_RENDERED, rescanSoon);
+    if (event_types7.CHAT_CHANGED) eventSource49.on(event_types7.CHAT_CHANGED, rescanSoon);
+  }
   if (clickPollingTimer) {
     console.log("[\u70B9\u51FB\u89E6\u53D1] \u5DF2\u5728\u8FD0\u884C");
     return;

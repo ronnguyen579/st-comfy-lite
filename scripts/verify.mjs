@@ -169,6 +169,32 @@ if (/id="st-chatu8-fab"/.test(settingsHtml)) {
     fail("Thiếu phần tử #st-chatu8-fab trong settings.html!");
 }
 
+// 9. Kiểm tra mọi alias số của SillyTavern (vd: getContext21, extension_settings95) đều đã khai báo hoặc destructure
+if (parsedAsts["src/core-bundle.js"]) {
+    const code = fs.readFileSync(path.join(ROOT, "src/core-bundle.js"), "utf8");
+    const ast = parsedAsts["src/core-bundle.js"];
+    const topDeclared = new Set();
+    for (const node of ast.body) {
+        if (node.type === "ImportDeclaration") {
+            for (const s of node.specifiers) topDeclared.add(s.local.name);
+        } else if (node.type === "VariableDeclaration") {
+            for (const d of node.declarations) if (d.id?.type === "Identifier") topDeclared.add(d.id.name);
+        }
+    }
+    const localDeclared = new Set(
+        [...code.matchAll(/:\s*((?:extension_settings|saveSettingsDebounced|eventSource|event_types|getContext|saveChatConditional|messageFormatting|substituteParams)\d+)\s*\}/g)].map((m) => m[1])
+    );
+    const usedAliases = new Set(
+        [...code.matchAll(/\b((?:extension_settings|saveSettingsDebounced|eventSource|event_types|getContext|saveChatConditional|messageFormatting|substituteParams)\d+)\b/g)].map((m) => m[1])
+    );
+    const missingAliases = [...usedAliases].filter((a) => !topDeclared.has(a) && !localDeclared.has(a));
+    if (missingAliases.length === 0) {
+        pass(`Tất cả ${usedAliases.size} alias SillyTavern đều hợp lệ (không thiếu import nào).`);
+    } else {
+        fail(`Phát hiện alias SillyTavern chưa import (sẽ gây ReferenceError): ${missingAliases.join(", ")}`);
+    }
+}
+
 console.log("\n=== BÁO CÁO KÍCH THƯỚC ===");
 console.log(`index.js (production minified): ${(indexBytes / 1024).toFixed(2)} KB (${(indexBytes / 1048576).toFixed(2)} MB)`);
 console.log(`src/core-bundle.js (source):    ${(coreBytes / 1024).toFixed(2)} KB`);
