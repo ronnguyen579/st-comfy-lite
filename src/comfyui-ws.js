@@ -128,14 +128,12 @@ export function createComfyWebSocketMonitor(baseUrl, clientId, promptId, callbac
                 if (max > 0) {
                     onProgress(value, max, data.node || "");
                 }
-            } else if (type === "executing" && onExecuting) {
-                onExecuting(data.node ?? null);
+            } else if (type === "executing") {
+                if (onExecuting) onExecuting(data.node ?? null);
                 if (data.node === null) {
                     if (onExecuted) onExecuted(data);
                     close();
                 }
-            } else if (type === "executed" && onExecuted) {
-                onExecuted(data);
             } else if (type === "execution_error") {
                 const nodeLabel = data.node_type || data.node_id || "không rõ";
                 const reason = data.exception_message || "Lỗi thực thi trên ComfyUI";

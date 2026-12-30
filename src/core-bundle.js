@@ -46009,13 +46009,13 @@ Scheduler: ${payload.scheduler}
       const mediaType = isVideo ? "\u89C6\u9891" : "\u56FE\u7247";
       addLog(`${mediaType} \u751F\u6210\u6210\u529F(jiuguan client)\u3002`);
       const mimePrefix = isVideo ? "video" : "image";
-      let mimeType = format;
+      let mimeType = String(format || (isVideo ? "mp4" : "png")).replace(/^(?:image|video)\//i, "").trim() || (isVideo ? "mp4" : "png");
       if (isVideo) {
-        if (format.includes("mp4") || format.includes("h264")) {
+        if (mimeType.includes("mp4") || mimeType.includes("h264")) {
           mimeType = "mp4";
-        } else if (format.includes("webm")) {
+        } else if (mimeType.includes("webm")) {
           mimeType = "webm";
-        } else if (format.includes("gif")) {
+        } else if (mimeType.includes("gif")) {
           mimeType = "gif";
         }
       }
@@ -46027,15 +46027,16 @@ Scheduler: ${payload.scheduler}
       }
       addLog(`ComfyUI \u666E\u901A\u751F\u56FE\u5B8C\u6210\uFF0C\u8017\u65F6 ${duration} \u79D2`);
       console.log("format", format, "isVideo", isVideo);
+      let finalFormat = mimeType;
       if (!isVideo) {
         if (String(extension_settings51[extensionName].compressToWebp) === "true") {
           imageUrl = await convertImageToWebp(imageUrl, 0.88);
+          finalFormat = "webp";
         } else if (String(extension_settings51[extensionName].convertToJpegStorage) === "true") {
           imageUrl = await convertImageToJpeg(imageUrl);
+          finalFormat = "jpeg";
         }
-      }
-      let finalFormat = format;
-      if (isVideo) {
+      } else {
         finalFormat = `video/${mimeType}`;
       }
       return { image: imageUrl, change: change_ || "", isVideo, format: finalFormat, genParams: _comfy_gen_params };
@@ -46060,6 +46061,7 @@ Scheduler: ${payload.scheduler}
       }
       detectMultiGpu(url);
       let ii = 0;
+      let emptyOutputRetries = 0;
       let mediaInfo = null;
       let wsError = null;
       let wsCompleted = false;
@@ -46148,6 +46150,7 @@ Scheduler: ${payload.scheduler}
                   return {
                     filename: gif.filename,
                     subfolder: gif.subfolder || "",
+                    type: gif.type || "output",
                     isVideo: Boolean(isVideo2),
                     format: gif.format || (isVideo2 ? "video/mp4" : "image/gif")
                   };
@@ -46158,6 +46161,7 @@ Scheduler: ${payload.scheduler}
                     return {
                       filename: videoImg.filename,
                       subfolder: videoImg.subfolder || "",
+                      type: videoImg.type || "output",
                       isVideo: true,
                       format: videoImg.filename.endsWith(".webm") ? "video/webm" : "video/mp4"
                     };
@@ -46168,11 +46172,12 @@ Scheduler: ${payload.scheduler}
                 const value = outputs[key];
                 if (!value) continue;
                 if (Array.isArray(value.images) && value.images.length > 0) {
-                  const outputImage = value.images.find((img) => img.type === "output") || value.images[0];
+                  const outputImage = value.images.find((img) => img.type === "output") || value.images.find((img) => img.type === "temp") || value.images[0];
                   if (outputImage) {
                     return {
                       filename: outputImage.filename,
                       subfolder: outputImage.subfolder || "",
+                      type: outputImage.type || "output",
                       isVideo: false,
                       format: "image"
                     };
@@ -46183,13 +46188,19 @@ Scheduler: ${payload.scheduler}
             };
             let imageInfo = getImageInfoFromOutputs(re[id]["outputs"]);
             if (!imageInfo) {
-              throw new Error("\u672A\u80FD\u4ECEAPI\u54CD\u5E94\u4E2D\u627E\u5230\u6587\u4EF6\u540D\u3002");
+              if (re[id]?.status?.completed === false || emptyOutputRetries < 4) {
+                emptyOutputRetries++;
+                addLog(`[ComfyUI] Đã có lịch sử prompt nhưng chưa thấy file ảnh đầu ra, đang thử lại (${emptyOutputRetries}/4)...`);
+                await sleep(400);
+                continue;
+              }
+              throw new Error("Không tìm thấy tên file ảnh trong phản hồi /history của ComfyUI (hãy đảm bảo workflow có node SaveImage hoặc PreviewImage).");
             }
             mediaInfo = imageInfo;
             window._lastMediaInfo = imageInfo;
             const mediaType = imageInfo.isVideo ? "\u89C6\u9891" : "\u56FE\u7247";
-            addLog(`${mediaType}\u751F\u6210\u6210\u529F (direct comfyui)\u3002`);
-            let fileurl = `${url}/view?filename=${imageInfo.filename}&subfolder=${encodeURIComponent(imageInfo.subfolder)}&type=output`;
+            addLog(`${mediaType}\u751F\u6210\u6210\u529F (direct comfyui, type=${imageInfo.type || "output"})\u3002`);
+            let fileurl = `${url}/view?filename=${encodeURIComponent(imageInfo.filename)}&subfolder=${encodeURIComponent(imageInfo.subfolder || "")}&type=${encodeURIComponent(imageInfo.type || "output")}`;
             const imageResponse = await fetch(fileurl, { headers: getComfyUIHeaders(), signal: abortController.signal });
             if (!imageResponse.ok) {
               throw new Error(`\u83B7\u53D6\u56FE\u7247\u5931\u8D25,\u72B6\u6001\u7801: ${imageResponse.status}`);
@@ -46229,8 +46240,12 @@ Scheduler: ${payload.scheduler}
             if (!imageInfo.isVideo) {
               if (String(extension_settings51[extensionName].compressToWebp) === "true") {
                 imageUrl = await convertImageToWebp(imageUrl, 0.88);
+                mediaInfo.format = "webp";
+                window._lastMediaInfo.format = "webp";
               } else if (String(extension_settings51[extensionName].convertToJpegStorage) === "true") {
                 imageUrl = await convertImageToJpeg(imageUrl);
+                mediaInfo.format = "jpeg";
+                window._lastMediaInfo.format = "jpeg";
               }
             }
             break;
@@ -46295,18 +46310,24 @@ async function comfyuigenerate(requestData) {
   try {
     const { image: imageUrl, change: returnedChange, isVideo, format, genParams } = await generateComfyUIImage({ prompt: prompt2, width, height, change, extraNegativePrompt });
     if (extension_settings51[extensionName].cache != "0") {
-      await setItemImg(prompt2, imageUrl, {
-        change: returnedChange,
-        isVideo,
-        format,
-        genParams,
-        onTailSuccess: () => addLog(`${isVideo ? "\u89C6\u9891" : "\u56FE\u50CF"}\u5DF2\u5B58\u5165\u6570\u636E\u5E93 for prompt: ${prompt2}`),
-        onTailError: (e) => {
-          const msg = `\u56FE\u7247\u5DF2\u663E\u793A\uFF0C\u4F46\u4FDD\u5B58\u5230\u6570\u636E\u5E93\u5931\u8D25: ${e?.message || e}`;
-          addLog(`\u9519\u8BEF: ${msg}`);
-          if (typeof toastr !== "undefined") toastr.error(msg);
-        }
-      });
+      try {
+        await setItemImg(prompt2, imageUrl, {
+          change: returnedChange,
+          isVideo,
+          format,
+          genParams,
+          onTailSuccess: () => addLog(`${isVideo ? "\u89C6\u9891" : "\u56FE\u50CF"}\u5DF2\u5B58\u5165\u6570\u636E\u5E93 for prompt: ${prompt2}`),
+          onTailError: (e) => {
+            const msg = `Ảnh đã hiển thị nhưng lưu vào bộ nhớ đệm thất bại: ${e?.message || e}`;
+            addLog(`Lỗi: ${msg}`);
+            if (typeof toastr !== "undefined") toastr.warning(msg);
+          }
+        });
+      } catch (cacheError) {
+        const msg = `Ảnh đã tạo xong nhưng lưu bộ nhớ đệm thất bại (vẫn hiển thị trong chính văn): ${cacheError?.message || cacheError}`;
+        addLog(`[Cache] ${msg}`);
+        console.warn("[ComfyUI Lite] setItemImg failed (non-fatal):", cacheError);
+      }
     } else {
       addLog(`\u7F13\u5B58\u8BBE\u7F6E\u4E3A\u4E0D\u5B58\u5165\u6570\u636E\u5E93`);
     }
